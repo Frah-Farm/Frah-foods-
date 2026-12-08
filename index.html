@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FrAh FOODS V3 - Focus & Reach</title>
 <style>
-:root{--navy:#0a1a33;--blue:#2563eb;--orange:#f97316;--green:#15803d;--bg:#f1f5f9;--card:#fff;--border:#e2e8f0;--muted:#64748b}
+:root{--navy:#0a1a33;--blue:#2563eb;--orange:#f97316;--bg:#f1f5f9;--card:#fff;--border:#e2e8f0;--muted:#64748b}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:var(--bg);color:#0f172a}
 .hidden{display:none!important}
 .btn{background:var(--navy);color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:700;cursor:pointer}
@@ -22,15 +22,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f8fafc;t
 .main{margin-left:275px;padding:22px;max-width:1200px}@media(max-width:820px){.sidebar{position:relative;width:100%}.main{margin:0}}
 .login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}@media(max-width:820px){.login{grid-template-columns:1fr}}
 .brand{background:linear-gradient(150deg,#0a1a33 0%,#1e3a5f 60%,#f97316 130%);color:#fff;padding:32px}
-.logo-circle{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,#1e3a5f 55%,#0a1a33 100%);border:4px solid #2563eb;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.logo-circle::before{content:"";position:absolute;width:100%;height:100%;border-radius:50%;border:5px solid transparent;border-top-color:#f97316;border-right-color:#2563eb;transform:rotate(25deg)}
-.logo-text{font-size:28px;font-weight:900;letter-spacing:-1px;color:#fff;z-index:2;text-shadow:0 2px 6px rgba(0,0,0,.5)}
-.logo-text span{color:#f97316}
 .live-dot{width:9px;height:9px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 1.2s infinite}
 @keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
 .audit-item{display:flex;gap:10px;padding:10px;border-bottom:1px solid #f1f5f9;align-items:flex-start}
 .audit-avatar{width:36px;height:36px;border-radius:50%;background:#0a1a33;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
 .topbar{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.logo-img{border-radius:50%;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.3);background:#fff}
 </style>
 </head>
 <body>
@@ -39,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f8fafc;t
 <div id="loginPage" class="login">
 <div class="brand">
 <div style="display:flex;align-items:center;gap:14px">
-<div class="logo-circle"><div class="logo-text">Fr<span>Ah</span></div></div>
+<img src="logo.png" class="logo-img" style="width:86px;height:86px" alt="FrAh Logo">
 <div><h1 style="margin:0;font-size:32px;line-height:1">FrAh</h1><small style="letter-spacing:3px;font-weight:800;color:#fdba74">FOCUS & REACH</small></div>
 </div>
 <h2 style="margin-top:22px;font-size:26px;line-height:1.25">Kutoka Shambani<br>Hadi Sokoni. 🌍</h2>
@@ -48,7 +45,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f8fafc;t
 <div style="background:rgba(255,255,255,.12);padding:14px;border-radius:12px;margin-top:10px"><b>👥 Jaribu:</b> admin / frah2026 &nbsp;|&nbsp; stoo / stoo123 &nbsp;|&nbsp; mauzo / mauzo123<br><small>WhatsApp: 0698994132 | Mbeya → Kariakoo, Mabibo, Ilala</small></div>
 </div>
 <div style="padding:28px;display:flex;align-items:center"><div style="width:100%;max-width:520px;margin:auto">
-<div style="text-align:center;margin-bottom:14px"><div class="logo-circle" style="margin:auto;width:64px;height:64px"><div class="logo-text" style="font-size:20px">Fr<span>Ah</span></div></div><h3 style="margin:8px 0 0">FrAh FOODS</h3><small style="letter-spacing:2px;color:#f97316;font-weight:800">FOCUS & REACH</small></div>
+<div style="text-align:center;margin-bottom:14px"><img src="logo.png" class="logo-img" style="width:64px;height:64px;margin:auto;display:block" alt="FrAh Logo"><h3 style="margin:8px 0 0">FrAh FOODS</h3><small style="letter-spacing:2px;color:#f97316;font-weight:800">FOCUS & REACH</small></div>
 <h2>Karibu Tena 👋</h2><p style="color:#64748b">Ingia kuona mfumo wako wa kisasa</p>
 <div id="loginError" class="hidden" style="background:#fee2e2;color:#b91c1c;padding:10px;border-radius:10px;margin-bottom:10px;font-weight:700"></div>
 <label>Username</label><input id="uName" placeholder="admin" value="admin">
@@ -65,7 +62,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f8fafc;t
 <!-- APP -->
 <div id="appPage" class="hidden">
 <div class="sidebar">
-<div style="display:flex;gap:10px;align-items:center"><div class="logo-circle" style="width:48px;height:48px"><div class="logo-text" style="font-size:15px">Fr<span>Ah</span></div></div><div><b style="font-size:18px">FrAh FOODS</b><br><small style="letter-spacing:2px;color:#fdba74;font-weight:800">FOCUS & REACH</small><br><small id="userLabel" style="color:#fff"></small></div></div>
+<div style="display:flex;gap:10px;align-items:center"><img src="logo.png" class="logo-img" style="width:48px;height:48px" alt="FrAh Logo"><div><b style="font-size:18px">FrAh FOODS</b><br><small style="letter-spacing:2px;color:#fdba74;font-weight:800">FOCUS & REACH</small><br><small id="userLabel" style="color:#fff"></small></div></div>
 <div style="background:rgba(255,255,255,.1);padding:12px;border-radius:12px;margin:14px 0"><small>STOKU YA LEO</small><br><b id="sideStock" style="font-size:18px">0 Kg</b><br><small id="sideCash">Mauzo: TSh 0</small><br><small><span class="live-dot"></span> Audit: <span id="sideAudit">0 vitendo</span></small></div>
 <button id="nav-dashboard" class="active" onclick="showPage('dashboard',this)">📊 Dashboard</button>
 <button id="nav-orders" onclick="showPage('orders',this)">🧾 Maagizo / Mauzo</button>
@@ -80,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f8fafc;t
 <button onclick="logout()" style="margin-top:auto;color:#fca5a5">🚪 Toka</button>
 </div>
 <div class="main">
-<div class="topbar"><div><b>FrAh FOODS - Focus & Reach</b><br><small style="color:#64748b"><span id="todayDate"></span> | <span id="helloRole"></span></small></div><div style="text-align:right"><b id="helloName"></b><br><small style="color:#15803d"><span class="live-dot"></span> Mfumo uko Live</small></div></div>
+<div class="topbar"><div style="display:flex;gap:10px;align-items:center"><img src="logo.png" class="logo-img" style="width:42px;height:42px" alt="FrAh Logo"><div><b>FrAh FOODS - Focus & Reach</b><br><small style="color:#64748b"><span id="todayDate"></span> | <span id="helloRole"></span></small></div></div><div style="text-align:right"><b id="helloName"></b><br><small style="color:#15803d"><span class="live-dot"></span> Mfumo uko Live</small></div></div>
 
 <div id="page-dashboard">
 <div class="kpi">
@@ -89,12 +86,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f8fafc;t
 <div style="border-left:4px solid #15803d"><small>FAIDA (Admin)</small><b id="kpiProfit">TSh 0</b><small>Baada ya gharama</small></div>
 <div style="background:#0a1a33;color:#fff"><small style="color:#fdba74">🔍 AUDIT LOG LEO</small><b id="kpiAudit">0 vitendo</b><small style="color:#cbd5e1">Kamera inarekodi</small></div>
 </div>
-
 <div style="display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px">
 <div class="card"><h3>⚙️ Kazi za Leo - Tani 2</h3><p>1. Kupokea tani 2 → <b id="step1">Bado</b></p><p>2. Kuosha + Kukaushia → <b id="step2">Bado</b></p><p>3. Kufungasha FrAh → <b id="step3">Bado</b></p><button class="btn btn-orange" onclick="receiveStock()">✅ Pokea Tani 2</button> <button class="btn btn-blue" onclick="washStep()">🧼 Nimemaliza Kuosha</button></div>
-
-<!-- LOG INAYOONEKANA KWENYE WEBSITE -->
-<div class="card" style="border:2px solid #0a1a33"><h3>🔍 LIVE AUDIT LOG - Nani Anafanya Nini Sasa? <span class="live-dot"></span></h3><p style="font-size:12px;color:#64748b">Hii inaonekana kwenye website, kila mtu anaona mfumo unarekodi. Admin anaona yote, Stoo na Mauzo wanaona vitendo vyao.</p><div id="liveAudit"></div><button class="btn" onclick="showPage('audit',document.getElementById('nav-audit'))">Fungua Audit Log Kamili →</button></div>
+<div class="card" style="border:2px solid #0a1a33"><h3>🔍 LIVE AUDIT LOG - Nani Anafanya Nini Sasa? <span class="live-dot"></span></h3><p style="font-size:12px;color:#64748b">Inaonekana kwenye website, kila kitendo kinaonekana mara moja.</p><div id="liveAudit"></div><button class="btn" onclick="showPage('audit',document.getElementById('nav-audit'))">Fungua Audit Log Kamili →</button></div>
 </div>
 </div>
 
@@ -104,10 +98,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f8fafc;t
 <div id="page-delivery" class="hidden"><h2>Delivery Notes</h2><div class="card"><div id="deliveryList"></div></div></div>
 <div id="page-finance" class="hidden"><h2>Fedha</h2><div class="kpi"><div><small>MAUZO</small><b id="finSales">TSh 0</b></div><div><small>GHARAMA</small><b id="finCost">TSh 0</b></div><div><small>FAIDA</small><b id="finProfit">TSh 0</b></div><div><small>MADENI</small><b id="finDebt">TSh 0</b></div></div><div class="card" style="margin-top:14px"><label>Gharama Nyingine</label><input id="extraCost" type="number" placeholder="150000"><button class="btn" onclick="addCost()">ONGEZA GHARAMA</button> <button class="btn btn-orange" onclick="printReceipt()">🖨️ Chapisha Receipt</button><div id="receiptArea"></div></div></div>
 <div id="page-customers" class="hidden"><h2>Wateja Wakubwa</h2><div class="card"><label>Jina</label><input id="cName" placeholder="Mama Amina"><label>Soko</label><input id="cMarket" placeholder="Kariakoo"><label>Kila Wiki</label><input id="cWeekly" placeholder="Gunia 20"><button class="btn" onclick="addCustomer()">ONGEZA MTEJA</button></div><div class="card" style="margin-top:14px"><table><thead><tr><th>Jina</th><th>Soko</th><th>Kila Wiki</th></tr></thead><tbody id="customersTable"></tbody></table></div></div>
-<div id="page-audit" class="hidden"><h2>🔍 AUDIT LOG KAMILI - Kamera ya Siri</h2><p style="color:#64748b">Hakuna mtu anayeweza kuifuta. Kila login, kubadilisha bei, kuongeza oda kunarekodiwa hapa na kinaonekana kwenye website.</p><div class="card"><div id="auditFull"></div><button class="btn-white btn" onclick="clearAuditAttempt()">Jaribu Kufuta (Itakataa)</button></div></div>
+<div id="page-audit" class="hidden"><h2>🔍 AUDIT LOG KAMILI</h2><p style="color:#64748b">Hakuna mtu anayeweza kuifuta. Kila login, kubadilisha bei, kuongeza oda kunarekodiwa hapa.</p><div class="card"><div id="auditFull"></div><button class="btn-white btn" onclick="clearAuditAttempt()">Jaribu Kufuta (Itakataa)</button></div></div>
 <div id="page-users" class="hidden"><h2>👤 Watumiaji & Ruhusa</h2><div class="card"><table><thead><tr><th>Username</th><th>Jukumu</th><th>Ruhusa</th></tr></thead><tbody><tr><td>admin</td><td>Admin</td><td>Yote</td></tr><tr><td>stoo</td><td>Stoo</td><td>Stoku, Purchases, Delivery</td></tr><tr><td>mauzo</td><td>Mauzo</td><td>Mauzo, Fedha, Wateja</td></tr><tr><td>mteja</td><td>Mteja</td><td>Kuagiza tu</td></tr></tbody></table></div></div>
 <div id="page-orderNow" class="hidden"><h2>Agiza Sasa</h2><div class="card"><label>Jina</label><input id="wName" placeholder="Mama Amina"><label>Mahali</label><input id="wPlace" placeholder="Kariakoo"><label>Bidhaa</label><select id="wProduct"><option>Mfuko 5kg - TSh 8,000</option><option>Mfuko 10kg - TSh 15,000</option><option>Gunia 25kg - TSh 35,000</option><option>Gunia 50kg - TSh 65,000</option></select><label>Idadi</label><input id="wQty" type="number" value="1"><button class="btn" style="background:#25D366;width:100%;padding:14px" onclick="orderWhatsApp()">💬 TUMA KWA WHATSAPP 0698994132</button></div></div>
-
 </div>
 </div>
 <script>
@@ -124,4 +117,9 @@ function logout(){audit('ALITOKA kwenye mfumo');currentUser=null;document.getEle
 function showPage(id,btn){if(currentUser&&!currentUser.pages.includes(id)){alert('⛔ Huna ruhusa - '+currentUser.role);audit('ALIJARIBU kufungua '+id+' bila ruhusa - IMEZUIWA');return;}["dashboard","orders","stock","purchases","delivery","finance","customers","audit","users","orderNow"].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));document.getElementById('page-'+id).classList.remove('hidden');if(btn){document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}}
 function addOrder(){let n=document.getElementById('oName').value||'Mteja';let m=document.getElementById('oMarket').value;let parts=document.getElementById('oProduct').value.split('|');let q=Number(document.getElementById('oQty').value||1);let paid=document.getElementById('oPaid').value;let total=Number(parts[1])*q;let kg=Number(parts[2])*q;let id='OD-'+(1000+DB.orders.length);DB.orders.unshift({id,date:nowStr(),name:n,market:m,product:parts[0]+' x '+q,kg,total,paid,by:currentUser.name,delivered:'Bado'});DB.stockTotal-=kg;save();audit('Alitengeneza Agizo '+id+' kwa '+n+' - '+parts[0]+' x '+q+' = '+fmt(total));window.open('https://wa.me/255698994132?text='+encodeURIComponent('Habari FrAh, '+n+' ameagiza '+parts[0]+' x '+q));alert('Agizo '+id+' limehifadhiwa');}
 function addStock(){let inn=Number(document.getElementById('sIn').value||0);let w=Number(document.getElementById('sWaste').value||0);if(!inn)return alert('Weka Kg');DB.stock.unshift({date:nowStr(),inn,waste:w,by:currentUser.name});DB.stockTotal+=inn-w;save();audit('Aliingiza Stoku '+inn+' Kg, Imeharibika '+w+' Kg');alert('Stoku imeingia');}
-function receiveStock(){DB.stock.unshift({date:nowStr(),inn:2000,waste:20,by:currentUser.name});DB.stockTotal
+function receiveStock(){DB.stock.unshift({date:nowStr(),inn:2000,waste:20,by:currentUser.name});DB.stockTotal+=1980;document.getElementById('step1').textContent='✅ Imepokelewa';save();audit('Alipokea Tani 2 kutoka Mbeya');alert('Tani 2 zimepokelewa');}
+function washStep(){document.getElementById('step2').textContent='✅ Imeoshwa';document.getElementById('step3').textContent='✅ Imefungashwa';audit('Alimaliza Kuosha + Kukaushia Tani 2');alert('Vizuri!');}
+function addPurchase(){let f=document.getElementById('pFarmer').value;let kg=Number(document.getElementById('pKg').value||0);let pr=Number(document.getElementById('pPrice').value||0);if(!kg)return alert('Weka Kg');let total=kg/100*pr;DB.purchases.unshift({date:nowStr(),farmer:f,kg,total,by:currentUser.name});DB.costs+=total;save();audit('Purchase Order - '+f+' Kg '+kg+' = '+fmt(total));alert('Purchase Order imetengenezwa');}
+function addCost(){let c=Number(document.getElementById('extraCost').value||0);DB.costs+=c;save();audit('Aliongeza Gharama '+fmt(c));alert('Gharama imeongezwa');}
+function addCustomer(){let n=document.getElementById('cName').value;if(!n)return alert('Weka jina');DB.customers.push({name:n,market:document.getElementById('cMarket').value,weekly:document.getElementById('cWeekly').value});save();audit('Aliongeza Mteja '+n);alert('Mteja ameongezwa');}
+function orderWhatsApp(){let n=document.getElementById('wName').value||'Mteja';let p=document.getElementById('wPlace').value||'';let prod=document.getElementById('wProduct').value;let q=do
