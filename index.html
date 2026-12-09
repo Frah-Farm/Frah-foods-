@@ -1,3 +1,30 @@
-<h1>FrAh TEST</h1>
-<p>Kama unaona hii, GitHub inafanya kazi</p>
-<button onclick="alert('INGIA INAFANYA KAZI!')">BONyeza HAPA</button>
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FrAh FOODS</title>
+<style>body{margin:0;font-family:Arial;background:#f8fafc} .box{max-width:400px;margin:20px auto;background:#fff;padding:22px;border-radius:14px;text-align:center} input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;margin:6px 0} .btn{display:block;width:100%;padding:14px;border:none;border-radius:10px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center} .btn-blue{background:#2563eb;color:#fff} .btn-green{background:#25D366;color:#fff} .btn-dark{background:#0f172a;color:#fff} .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:10px} .top{background:#0f172a;color:#fff;padding:14px;text-align:center} .top small{color:#f97316} .footer{background:#0f172a;color:#fff;padding:22px 16px;text-align:center;margin-top:20px} .footer a{color:#fff;text-decoration:none} .footer .social{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap} .footer .social a{background:#1e293b;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:700} .logo-big{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;background:#fff} .logo-small{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff} #app{display:none} #app:target{display:block} #login:target{display:block} #app:target ~ #login{display:none}</style></head>
+<body>
+
+<div id="app">
+<div class="top"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><img src="logo.jpg" class="logo-small"><div><b>FrAh FOODS</b><br><small>Admin - Mkurugenzi</small></div></div></div>
+<div style="max-width:600px;margin:auto">
+<div class="card"><h3>📊 Dashboard / Dashibodi</h3><p>Karibu Mkurugenzi! Hii ndiyo mfumo wako wa FrAh.</p><p>Stoku: <b>Tani 2 - Mbeya</b> | Mauzo: <b>Unaandika hapa</b></p><a href="https://wa.me/255617418532?text=Habari%20FrAh,%20nataka%20kuagiza" class="btn btn-green">💬 Agiza kupitia WhatsApp +255 617 418 532</a></div>
+<div class="card"><h3>🔐 User Management / Watumiaji - Admin Tu</h3><p style="font-size:13px;color:#64748b">Wewe Admin unaongeza wafanyakazi kwa kuwatumiia ujumbe huu:</p><p style="background:#f8fafc;padding:12px;border-radius:10px;text-align:left">Fungua: <b>frah-farm.github.io/Frah-foods-/</b><br>Email: <b>juma@frah.com</b><br>Password: <b>juma123</b><br>Role: <b>Stoo / Mauzo / Fedha</b></p><p style="font-size:12px">Ukiwa na wafanyakazi wapya, nitumie majina yao nami nitakuwekea hapa.</p><table style="width:100%;font-size:13px"><tr><th style="text-align:left">JINA</th><th>EMAIL</th><th>PASSWORD</th><th>ROLE</th></tr><tr><td><b>Mkurugenzi</b></td><td>admin@frah.com</td><td><b style="color:red">frah2026</b></td><td>Admin</td></tr><tr><td><b>Neema</b></td><td>neema@frah.com</td><td><b style="color:red">neema123</b></td><td>Fedha</td></tr><tr><td><b>Stoo</b></td><td>stoo@frah.com</td><td><b style="color:red">stoo123</b></td><td>Stoo</td></tr></table></div>
+<div class="card"><h3>🧾 Maagizo / Orders</h3><p>Kuagiza, tuma WhatsApp kwa mteja:</p><a href="https://wa.me/255617418532?text=Habari%20FrAh,%20nataka%20Mfuko%2010kg" class="btn btn-blue">💬 TUMA ODA KWA WHATSAPP</a></div>
+<div class="card"><h3>📄 Ripoti / Reports</h3><p>Pakua ripoti kwa WhatsApp au Chapisha ukurasa huu kama PDF.</p></div>
+<div class="card"><a href="#login" class="btn" style="background:#fee2e2;color:#b91c1c">🚪 Logout / Toka</a></div>
+</div>
+<div class="footer"><b>FrAh FOODS - FOCUS & REACH</b><br>📧 frahfoods@gmail.com | 📞 <a href="https://wa.me/255617418532">+255 617 418 532</a><br><div class="social"><a href="https://wa.me/255617418532">💬 WhatsApp</a><a href="https://instagram.com/frahfoods">📸 Instagram</a><a href="https://facebook.com/61596069220017">📘 Facebook</a><a href="https://tiktok.com/@frahfoods">🎵 TikTok</a></div></div>
+</div>
+
+<div id="login"><div class="top"><b style="font-size:22px">FrAh FOODS</b><br><small>FOCUS & REACH</small></div>
+<div class="box">
+<img src="logo.jpg" class="logo-big">
+<h2 style="margin:10px 0 2px">FrAh FOODS</h2><small style="letter-spacing:3px;color:#f97316;font-weight:800">FOCUS & REACH</small>
+<p style="color:#64748b">Karibu / Welcome</p>
+<div style="text-align:left"><label>Email / Barua Pepe</label><input value="admin@frah.com"><label>Password / Nenosiri</label><input type="password" value="frah2026"></div>
+<a href="#app" class="btn btn-blue">INGIA / SIGN IN →</a>
+<p style="font-size:12px;color:#888">Forgot password? / Umesahau password?<br>Call Admin: +255 617 418 532</p>
+</div>
+<div class="footer"><b>FrAh FOODS - FOCUS & REACH</b><br><small style="color:#94a3b8">Kutoka Shambani Hadi Sokoni / From Farm to Market</small><br><br>📧 Email: <a href="mailto:frahfoods@gmail.com"><b>frahfoods@gmail.com</b></a><br>📞 WhatsApp: <a href="https://wa.me/255617418532"><b>+255 617 418 532</b></a><br>📍 Mbeya → Kariakoo • Mabibo • Ilala<br><div class="social"><a href="https://wa.me/255617418532">💬 WhatsApp</a><a href="https://instagram.com/frahfoods">📸 Instagram</a><a href="https://facebook.com/61596069220017">📘 Facebook</a><a href="https://tiktok.com/@frahfoods">🎵 TikTok</a></div><p style="font-size:11px;color:#64748b">© 2026 FrAh FOODS</p></div>
+</div>
+
+</body></html>
