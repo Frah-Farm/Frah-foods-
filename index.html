@@ -12,16 +12,16 @@
 <label style="float:left">EMAIL</label><input id="uName" value="admin@frah.com">
 <label style="float:left">PASSWORD</label><input id="uPass" type="password" value="frah2026">
 <button class="btn btn-blue" onclick="doLogin()">INGIA →</button>
-<p style="font-size:12px;color:#888">Umesahau password? Mpigie Admin: 0698 994 132</p></div>
+<p style="font-size:12px;color:#888">Umesahau password? Mpigie Admin: +255 617 418 532</p></div>
 
 <div class="footer">
 <b style="font-size:18px">FrAh FOODS - FOCUS & REACH</b><br>
 <small style="color:#94a3b8">Kutoka Shambani Hadi Sokoni • Viazi Safi, Vilivyochaguliwa</small><br><br>
 📧 Email: <a href="mailto:frahfoods@gmail.com"><b>frahfoods@gmail.com</b></a><br>
-📞 WhatsApp: <a href="https://wa.me/255698994132"><b>0698 994 132</b></a><br>
+📞 WhatsApp: <a href="https://wa.me/255617418532"><b>+255 617 418 532</b></a><br>
 📍 Mbeya → Kariakoo • Mabibo • Ilala<br>
 <div class="social">
-<a href="https://wa.me/255698994132">💬 WhatsApp</a>
+<a href="https://wa.me/255617418532">💬 WhatsApp</a>
 <a href="https://instagram.com/frahfoods">📸 Instagram</a>
 <a href="https://facebook.com/61596069220017">📘 Facebook</a>
 <a href="https://tiktok.com/@frahfoods">🎵 TikTok</a>
@@ -35,107 +35,9 @@
 <div style="max-width:600px;margin:auto">
 <div class="card"><h3>📊 Dashboard</h3><p>Stoku: <b id="kpiStock">0 Kg</b> | Mauzo: <b id="kpiSales">TSh 0</b> | Audit: <b id="kpiAudit">0</b></p><button class="btn btn-blue" onclick="receiveStock()">✅ Pokea Tani 2</button></div>
 <div class="card" id="cardOrders"><h3>🧾 Agiza / Maagizo</h3><input id="oName" placeholder="Jina la Mteja - Mama Amina"><select id="oProduct"><option value="Mfuko 10kg|15000|10">Mfuko 10kg - 15,000</option><option value="Mfuko 5kg|8000|5">Mfuko 5kg - 8,000</option><option value="Gunia 50kg|65000|50">Gunia 50kg - 65,000</option></select><input id="oQty" type="number" value="1"><button class="btn btn-blue" onclick="addOrder()">HIFADHI AGIZO</button><div id="ordersList"></div></div>
-<div class="card" id="cardUsers"><h3>🔐 User Management - Admin Tu</h3><p style="font-size:12px;color:#64748b">Wewe Admin unaongeza wafanyakazi hapa. Hakuna wa kujaribu - unaanza safi.</p>
+<div class="card" id="cardUsers"><h3>🔐 User Management - Admin Tu</h3><p style="font-size:12px;color:#64748b">Wewe Admin unaongeza wafanyakazi hapa.</p>
 <input id="newName" placeholder="Jina - Mfano: Juma"><input id="newEmail" placeholder="Email - juma@frah.com"><input id="newPass" placeholder="Password - juma123"><select id="newRole"><option value="Admin">Admin</option><option value="Stoo">Stoo</option><option value="Mauzo">Mauzo</option><option value="Fedha">Fedha</option><option value="Dereva">Dereva</option></select><button class="btn btn-dark" onclick="addUser()">➕ ONGEZA MTUMIAJI</button><p id="addMsg" style="color:green"></p>
 <button class="btn" style="background:#fef3c7" onclick="adminResetPass()">🔑 ADMIN - BADILISHA PASSWORD YA MTU</button>
 <table><thead><tr><th>JINA</th><th>EMAIL</th><th>PASSWORD</th><th>ROLE</th><th></th></tr></thead><tbody id="usersTable"></tbody></table></div>
 <div class="card"><h3>✅ Approval - Maombi</h3><div id="approvalList"></div><button class="btn btn-dark" onclick="requestStock()">📩 OMBA STOKU 2000 Kg</button></div>
-<div class="card"><h3>🔍 Audit Log</h3><div id="auditList"></div></div>
-<div class="card"><h3>📄 Ripoti</h3><button class="btn btn-dark" onclick="downloadExcel()">📊 Pakua Excel</button><br><br><button class="btn" style="background:#f97316;color:#fff" onclick="printPDF()">🖨️ PDF</button><div id="reportArea"></div></div>
-<div class="card"><h3>🛒 Agiza Sasa</h3><input id="wName" placeholder="Jina la Mteja"><input id="wPlace" placeholder="Mahali - Kariakoo"><button class="btn btn-green" onclick="orderWhatsApp()">💬 TUMA KWA WHATSAPP 0698994132</button></div>
-<div class="card"><button class="btn" style="background:#fee2e2;color:#b91c1c" onclick="logout()">🚪 Toka</button></div>
-</div>
-<div class="footer"><b>FrAh FOODS - FOCUS & REACH</b><br>📧 frahfoods@gmail.com &nbsp;|&nbsp; 📞 <a href="https://wa.me/255698994132">0698 994 132</a><br><div class="social"><a href="https://wa.me/255698994132">💬 WhatsApp</a><a href="https://instagram.com/frahfoods">📸 Instagram</a><a href="https://facebook.com/61596069220017">📘 Facebook</a><a href="https://tiktok.com/@frahfoods">🎵 TikTok</a></div></div>
-</div>
-
-<script>
-var USERS=[
-{name:"Mkurugenzi - Admin",email:"admin@frah.com",pass:"frah2026",role:"Admin"}
-];
-var currentUser=null;
-var stockTotal=0;var sales=0;var orders=[];var audits=[];var approvals=[];
-function fmt(n){return "TSh "+n;}
-function audit(a){var u="System";if(currentUser){u=currentUser.name;} audits.unshift(u+" - "+a);renderAudit();}
-function findUser(e){for(var i=0;i<USERS.length;i++){if(USERS[i].email==e){return USERS[i];}}return null;}
-function doLogin(){
-var u=document.getElementById("uName").value;u=u.toLowerCase();u=u.replace(/ /g,"");
-var p=document.getElementById("uPass").value;
-var f=findUser(u);
-if(!f||f.pass!=p){document.getElementById("err").innerHTML="❌ Email au Password sio sahihi.";return;}
-currentUser=f;
-document.getElementById("loginPage").className="hidden";
-document.getElementById("appPage").className="";
-document.getElementById("helloName").innerHTML=currentUser.name;
-document.getElementById("helloRole").innerHTML=currentUser.role;
-applyRBAC();
-audit("ALIINGIA");
-render();
-}
-function applyRBAC(){
-var isAdmin=currentUser.role=="Admin";
-document.getElementById("cardUsers").style.display=isAdmin?"block":"none";
-if(currentUser.role=="Stoo"){document.getElementById("cardOrders").style.display="none";}
-}
-function logout(){audit("ALITOKA");currentUser=null;document.getElementById("appPage").className="hidden";document.getElementById("loginPage").className="";}
-function addOrder(){
-var n=document.getElementById("oName").value;if(!n){n="Mteja";}
-var parts=document.getElementById("oProduct").value.split("|");
-var q=document.getElementById("oQty").value;if(!q){q=1;}
-var total=parts[1]*q;
-orders.unshift(n+" - "+parts[0]+" x "+q+" = "+fmt(total));
-sales+=total;stockTotal-=parts[2]*q;
-audit("Agizo kwa "+n+" = "+fmt(total));
-alert("Agizo limehifadhiwa!");
-render();
-}
-function receiveStock(){stockTotal+=1980;audit("Alipokea Tani 2 Mbeya");alert("Tani 2 zimepokelewa!");render();}
-function requestStock(){approvals.unshift("2000 Kg - Ombi la "+currentUser.name+" - Inasubiri");audit("Aliomba Approval 2000 Kg");alert("Ombi limetumwa kwa Admin");render();}
-function addUser(){
-var n=document.getElementById("newName").value;
-var e=document.getElementById("newEmail").value;e=e.toLowerCase();
-var p=document.getElementById("newPass").value;
-var r=document.getElementById("newRole").value;
-if(!n||!e||!p){alert("Jaza Jina, Email na Password");return;}
-if(findUser(e)){alert("Tayari yupo");return;}
-USERS.push({name:n,email:e,pass:p,role:r});
-document.getElementById("addMsg").innerHTML="✅ "+n+" ameongezwa! Anaingia na "+e+" / "+p;
-audit("Admin aliongeza "+n+" - "+r);
-renderUsers();
-}
-function adminResetPass(){
-var email=prompt("Andika Email ya mfanyakazi:");if(!email){return;}
-var f=findUser(email.toLowerCase());
-if(!f){alert("Hamna mtu huyo");return;}
-var np=prompt("Password mpya ya "+f.name+" ni ipi?");
-if(!np){return;}
-f.pass=np;audit("Admin alibadilisha password ya "+f.name);
-alert("✅ Password ya "+f.name+" sasa ni: "+np);
-renderUsers();
-}
-function deleteUser(email){
-if(email=="admin@frah.com"){alert("Huwezi kumfuta Admin");return;}
-var nu=[];for(var i=0;i<USERS.length;i++){if(USERS[i].email!=email){nu.push(USERS[i]);}}
-USERS=nu;audit("Admin alimfuta "+email);renderUsers();
-}
-function orderWhatsApp(){
-var n=document.getElementById("wName").value;if(!n){n="Mteja";}
-var pl=document.getElementById("wPlace").value;
-window.open("https://wa.me/255698994132?text="+encodeURIComponent("Habari FrAh, naitwa "+n+" nataka viazi kupelekwa "+pl));
-audit("Oda WhatsApp "+n);
-}
-function downloadExcel(){
-var csv="Mteja,Bidhaa\n";for(var i=0;i<orders.length;i++){csv+=orders[i]+"\n";}
-var a=document.createElement("a");a.href="data:text/csv,[STRIPPED] Excel");
-}
-function printPDF(){document.getElementById("reportArea").innerHTML="<div style='border:1px dashed #333;padding:10px'><h3>FrAh FOODS</h3><p>Mauzo: "+fmt(sales)+" | Stoku: "+stockTotal+" Kg</p></div>";audit("Alichapisha PDF");window.print();}
-function renderAudit(){var h="";for(var i=0;i<audits.length&&i<8;i++){h+="<p>"+audits[i]+"</p>";}if(!h){h="Hakuna kitendo bado";}document.getElementById("auditList").innerHTML=h;document.getElementById("kpiAudit").innerHTML=audits.length;}
-function renderUsers(){var h="";for(var i=0;i<USERS.length;i++){var u=USERS[i];h+="<tr><td><b>"+u.name+"</b></td><td>"+u.email+"</td><td><b style='color:red'>"+u.pass+"</b></td><td>"+u.role+"</td><td><button onclick=\"deleteUser('"+u.email+"')\">Futa</button></td></tr>";}document.getElementById("usersTable").innerHTML=h;}
-function render(){
-document.getElementById("kpiStock").innerHTML=stockTotal+" Kg";
-document.getElementById("kpiSales").innerHTML=fmt(sales);
-var o="";for(var i=0;i<orders.length;i++){o+="<p>"+orders[i]+"</p>";}document.getElementById("ordersList").innerHTML=o;
-var ap="";for(var j=0;j<approvals.length;j++){ap+="<p>"+approvals[j]+"</p>";}document.getElementById("approvalList").innerHTML=ap||"Hakuna maombi";
-renderAudit();renderUsers();
-}
-render();
-</script></body></html>
+<div class="card"><h3>🔍 Audit
