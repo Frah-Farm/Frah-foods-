@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FrAh FOODS - Modern ERP</title>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FrAh FOODS</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9;color:#0f172a}
-.hidden{display:none}
 .login{display:grid;grid-template-columns:440px 1fr;min-height:100vh}@media(max-width:780px){.login{grid-template-columns:1fr}}
-.brand{background:linear-gradient(160deg,#0f172a 0%,#1e3a5f 60%,#2563eb 100%);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center}
+.brand{background:linear-gradient(160deg,#0f172a,#2563eb);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center}
 .logo-big{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;background:#fff;border:4px solid rgba(255,255,255,.3)}
 .logo-small{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
 .form{padding:32px;display:flex;align-items:center;background:#fff}.form-in{width:100%;max-width:420px;margin:auto}
 input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;margin:6px 0 12px;font-size:15px}
 label{font-size:11px;font-weight:800;color:#64748b}
-.btn{padding:12px 16px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
-.btn-blue{background:#2563eb;color:#fff;width:100%}.btn-dark{background:#0f172a;color:#fff}.btn-green{background:#25D366;color:#fff;width:100%}.btn-orange{background:#f97316;color:#fff}
+.btn{display:block;text-align:center;padding:13px 16px;border:none;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn-blue{background:#2563eb;color:#fff}.btn-dark{background:#0f172a;color:#fff}.btn-green{background:#25D366;color:#fff}.btn-orange{background:#f97316;color:#fff}
 .sidebar{background:#fff;border:1px solid #e2e8f0;width:250px;position:fixed;top:0;left:0;bottom:0;padding:18px;overflow-y:auto}
-.sidebar button{width:100%;text-align:left;background:transparent;color:#475569;border:none;padding:12px;border-radius:12px;cursor:pointer;font-weight:600}
-.sidebar button.active{background:#eff6ff;color:#2563eb;border:1px solid #dbeafe}
+.sidebar a{display:block;background:transparent;color:#475569;padding:12px;border-radius:12px;text-decoration:none;font-weight:600;margin-bottom:4px}
+.sidebar a:hover{background:#eff6ff;color:#2563eb}
 .main{margin-left:250px;padding:20px}@media(max-width:780px){.sidebar{position:relative;width:100%}.main{margin:0}}
 .topbar{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
@@ -23,92 +22,35 @@ label{font-size:11px;font-weight:800;color:#64748b}
 table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padding:10px;color:#64748b;font-size:11px}td{padding:10px;border-top:1px solid #f1f5f9}
 .badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}.active2{background:#dcfce7;color:#15803d}.wait{background:#fef3c7;color:#92400e}.no{background:#fee2e2;color:#b91c1c}
 .avatar{width:34px;height:34px;border-radius:50%;background:#2563eb;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
-.bell{background:#fef3c7;border:1px solid #fde68a;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:700}.bell span{background:#ef4444;color:#fff;border-radius:50%;padding:1px 7px;font-size:11px}
 .footer{background:#0f172a;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer a{color:#fff;text-decoration:none}.footer .social{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}.footer .social a{background:#1e293b;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:700}
-.bar{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:8px}.bar div{height:100%;background:linear-gradient(90deg,#2563eb,#f97316)}
+.page{display:none}.page:target{display:block}#dashboard{display:block}.page:target ~ #dashboard{display:none}
+#app{display:none}#app:target{display:block}#app:target ~ #login{display:none}
 </style></head>
 <body>
 
-<div id="loginPage" class="login">
-<div class="brand">
-<div style="display:flex;gap:12px;align-items:center"><img src="logo.jpg" onerror="this.src='logo.png'" class="logo-small" style="width:56px;height:56px"><div><b style="font-size:22px">FrAh FOODS</b><br><small style="color:#fdba74;letter-spacing:3px;font-weight:800">FOCUS & REACH</small></div></div>
-<h1 style="font-size:32px;line-height:1.2;margin:26px 0 10px">Kutoka Shambani<br>Hadi Sokoni.</h1>
-<p style="color:#cbd5e1;line-height:1.6">Mfumo wa Kisasa wa Kampuni 2026<br>✅ Employee Login • ✅ RBAC • ✅ Approval<br>✅ Audit Trail • ✅ Backup • ✅ PDF / Excel</p>
-<div style="background:rgba(255,255,255,.1);padding:14px;border-radius:12px;margin-top:12px;font-size:13px">📦 <b>Tani 2 kutoka Mbeya</b><br>📍 Kariakoo • Mabibo • Ilala<br>📞 +255 617 418 532</div>
-</div>
-<div class="form"><div class="form-in">
-<div style="text-align:center"><img src="logo.jpg" onerror="this.style.display='none'" class="logo-big"><h2 style="margin:10px 0 2px">FrAh FOODS</h2><small style="letter-spacing:3px;color:#f97316;font-weight:800">FOCUS & REACH</small><p style="color:#64748b">Karibu / Welcome</p></div>
-<p id="err" style="color:red"></p>
-<div><label>Email / Barua Pepe</label><input id="uName" value="admin@frah.com"><label>Password / Nenosiri</label><input id="uPass" type="password" value="frah2026"></div>
-<button type="button" class="btn btn-blue" style="padding:14px;font-size:16px" onclick="doLogin()">INGIA / SIGN IN →</button>
-<p style="font-size:12px;color:#888;text-align:center">Forgot password? / Umesahau password?<br>Call Admin / Mpigie Admin: +255 617 418 532</p>
-<p style="font-size:11px;color:#94a3b8;text-align:center">Staff Only / Wafanyakazi Tu • SW / EN</p>
-</div></div>
-</div>
-
-<div id="appPage" class="hidden">
+<div id="app">
 <div class="sidebar">
-<div style="display:flex;gap:10px;align-items:center"><img src="logo.jpg" onerror="this.src='logo.png'" class="logo-small"><div><b>FrAh FOODS</b><br><small style="color:#f97316;font-weight:800">FOCUS & REACH</small></div></div>
-<p style="font-size:11px;color:#94a3b8;margin:16px 0 8px">MENU / MENYU</p>
-<button type="button" id="nav-dashboard" class="active" onclick="showPage('dashboard',this)">📊 Dashboard / Dashibodi</button>
-<button type="button" id="nav-orders" onclick="showPage('orders',this)">🧾 Orders / Maagizo</button>
-<button type="button" id="nav-stock" onclick="showPage('stock',this)">📦 Stock / Stoku</button>
-<button type="button" id="nav-approval" onclick="showPage('approval',this)">✅ Approval / Idhini</button>
-<button type="button" id="nav-rbac" onclick="showPage('rbac',this)">🔐 Users / Watumiaji</button>
-<button type="button" id="nav-audit" onclick="showPage('audit',this)">🔍 Audit / Kumbukumbu</button>
-<button type="button" id="nav-reports" onclick="showPage('reports',this)">📄 Reports / Ripoti</button>
-<button type="button" id="nav-orderNow" onclick="showPage('orderNow',this)">🛒 Order Now / Agiza Sasa</button>
-<button type="button" onclick="logout()" style="margin-top:14px;color:#ef4444">🚪 Logout / Toka</button>
+<div style="display:flex;gap:10px;align-items:center"><img src="logo.jpg" class="logo-small"><div><b>FrAh FOODS</b><br><small style="color:#f97316;font-weight:800">FOCUS & REACH</small></div></div>
+<p style="font-size:11px;color:#94a3b8;margin:16px 0 8px">MENU / MENYU - BONyeza KuFungua</p>
+<a href="#dashboard">📊 Dashboard / Dashibodi</a>
+<a href="#orders">🧾 Orders / Maagizo</a>
+<a href="#stock">📦 Stock / Stoku</a>
+<a href="#approval">✅ Approval / Idhini <span style="background:#ef4444;color:#fff;border-radius:50%;padding:1px 7px;font-size:11px">1</span></a>
+<a href="#rbac">🔐 Users / Watumiaji</a>
+<a href="#audit">🔍 Audit / Kumbukumbu</a>
+<a href="#reports">📄 Reports / Ripoti</a>
+<a href="#orderNow">🛒 Order Now / Agiza Sasa</a>
+<a href="#login" style="margin-top:14px;color:#ef4444">🚪 Logout / Toka</a>
 </div>
 <div class="main">
-<div class="topbar"><div style="display:flex;gap:10px;align-items:center"><img src="logo.jpg" onerror="this.src='logo.png'" class="logo-small"><div><b>FrAh FOODS - Modern ERP</b><br><small style="color:#64748b"><span id="todayDate"></span> • <span id="helloRole"></span></small></div></div><div style="display:flex;gap:10px;align-items:center"><div class="bell" onclick="showPage('approval',document.getElementById('nav-approval'))">🔔 <span id="notifCount">0</span></div><div class="avatar" id="topAvatar">M</div><b id="helloName"></b></div></div>
+<div class="topbar"><div style="display:flex;gap:10px;align-items:center"><img src="logo.jpg" class="logo-small"><div><b>FrAh FOODS - Modern ERP</b><br><small style="color:#64748b">Leo / Today • Admin - Mkurugenzi</small></div></div><div style="display:flex;gap:10px;align-items:center"><a href="#approval" style="background:#fef3c7;border:1px solid #fde68a;padding:8px 14px;border-radius:20px;text-decoration:none;color:#000;font-weight:700">🔔 1</a><div class="avatar">M</div><b>Mkurugenzi</b></div></div>
 
-<div id="page-dashboard">
-<h2 style="margin:0">Dashboard / Dashibodi</h2><p style="color:#64748b;margin:4px 0 12px">Hali nzima ya kampuni kwa muhtasari / Company overview</p>
-<div class="kpi">
-<div style="border-top:4px solid #2563eb"><small>STOCK / STOKU</small><b id="kpiStock">0 Kg</b><small style="color:#64748b">FIFO - Mbeya</small><div class="bar"><div style="width:70%"></div></div></div>
-<div style="border-top:4px solid #f97316"><small>SALES / MAUZO</small><b id="kpiSales">TSh 0</b><small id="kpiOrders" style="color:#64748b">Agizo 0</small><div class="bar"><div style="width:55%"></div></div></div>
-<div style="border-top:4px solid #15803d"><small>PROFIT / FAIDA</small><b id="kpiProfit">TSh 0</b><small style="color:#64748b">Admin Only / Admin Tu</small><div class="bar"><div style="width:40%"></div></div></div>
-<div style="background:#0f172a;color:#fff"><small style="color:#fdba74">DEBT / MADENI</small><b id="kpiDebt">TSh 0</b><small style="color:#94a3b8">Wateja hawajalipa</small></div>
-</div>
-<div class="card" style="margin-top:12px"><h3 style="margin:0">⚙️ Today's Work / Kazi za Leo - Tani 2</h3><p>1. Receive / Pokea tani 2 → <b id="step1">Bado / Pending</b> | 2. Wash / Kuosha → <b id="step2">Bado</b> | 3. Pack / Kufungasha → <b id="step3">Bado</b></p><button type="button" class="btn btn-blue" onclick="receiveStock()" style="width:auto">✅ Receive / Pokea Tani 2</button> <button type="button" class="btn" style="background:#f1f5f9;width:auto" onclick="washStep()">🧼 Wash Done / Nimemaliza Kuosha</button></div>
-<div class="card" style="margin-top:12px"><h3 style="margin:0">🔍 Live Activity Log / Kumbukumbu ya Moja kwa Moja</h3><div id="liveAudit"></div></div>
-</div>
+<div id="approval" class="page"><h2>✅ Approval / Idhini</h2><div class="card"><div style="border:1px solid #e2e8f0;padding:14px;border-radius:12px"><b>REQ-001 - Afisa Stoo</b> • 1000 Kg Stoku • <span class="badge wait">Inasubiri / Pending</span><br><p style="color:#64748b;font-size:13px">Stoo ameomba 1000 Kg. Wewe Admin unakubali kwa kumtumia WhatsApp:</p><a href="https://wa.me/255617418532?text=Nimekubali%20REQ-001%201000Kg" class="btn btn-green" style="display:inline-block;width:auto">✅ Approve / Kubali - Tuma WhatsApp</a> <a href="https://wa.me/255617418532?text=Nimekataa%20REQ-001" class="btn" style="display:inline-block;width:auto;background:#fee2e2;color:#b91c1c">❌ Reject / Kataa</a></div></div></div>
 
-<div id="page-orders" class="hidden"><h2>Orders / Maagizo</h2><div class="card"><label>Customer Name / Jina la Mteja</label><input id="oName" placeholder="Mama Amina"><label>Market / Soko</label><select id="oMarket"><option>Kariakoo</option><option>Mabibo</option><option>Ilala</option><option>Arusha</option></select><label>Product / Bidhaa</label><select id="oProduct"><option value="Mfuko 5kg|8000|5">Mfuko 5kg - 8,000</option><option value="Mfuko 10kg|15000|10">Mfuko 10kg - 15,000</option><option value="Gunia 25kg|35000|25">Gunia 25kg - 35,000</option><option value="Gunia 50kg|65000|50">Gunia 50kg - 65,000</option></select><label>Quantity / Idadi</label><input id="oQty" type="number" value="1"><button type="button" class="btn btn-blue" onclick="addOrder()">Save Order / Hifadhi Agizo</button></div><div class="card" style="margin-top:12px"><table><thead><tr><th>CUSTOMER / MTEJA</th><th>PRODUCT / BIDHAA</th><th>PRICE / BEI</th><th>BY / NANI</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+<div id="orders" class="page"><h2>🧾 Orders / Maagizo</h2><div class="card"><p>Andika agizo hapa, litatumwa kwa WhatsApp ya Admin mara moja:</p><label>Customer Name / Jina</label><input placeholder="Mama Amina"><label>Product / Bidhaa</label><select><option>Mfuko 5kg - 8,000</option><option>Mfuko 10kg - 15,000</option><option>Gunia 25kg - 35,000</option><option>Gunia 50kg - 65,000</option></select><label>Quantity / Idadi</label><input type="number" value="1"><a href="https://wa.me/255617418532?text=Habari%20FrAh,%20nataka%20kuagiza%20viazi" class="btn btn-blue">Save Order / Hifadhi Agizo - Tuma WhatsApp</a></div><div class="card" style="margin-top:12px"><table><tr><th>MTEJA</th><th>BIDHAA</th><th>BEI</th></tr><tr><td>Mama Amina - Kariakoo</td><td>Mfuko 10kg x 2</td><td>TSh 30,000</td></tr></table></div></div>
 
-<div id="page-stock" class="hidden"><h2>Stock / Stoku</h2><div class="card"><p style="color:#64748b">Stoo requests, Admin approves / Stoo anaomba, Admin ana-approve</p><label>KG You Request / KG Unaomba</label><input id="sIn" type="number" placeholder="2000"><button type="button" class="btn btn-dark" onclick="requestStock()">📩 Request Approval / Omba Idhini</button></div><div class="card" style="margin-top:12px"><table><thead><tr><th>DATE / TAREHE</th><th>REMAINING / IMEBAKI</th><th>BY / NANI</th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+<div id="stock" class="page"><h2>📦 Stock / Stoku</h2><div class="card"><p>Stoku ya sasa: <b>1980 Kg - Mbeya</b> (Tani 2)</p><label>KG Unaomba / Request KG</label><input type="number" placeholder="2000"><a href="https://wa.me/255617418532?text=Ninaomba%20Stoku%202000Kg" class="btn btn-dark">📩 Request Approval / Omba Idhini - WhatsApp</a></div></div>
 
-<div id="page-approval" class="hidden"><h2>✅ Approval / Idhini - Requests Waiting / Maombi Yanasubiri</h2><p style="color:#64748b">Staff requests, Admin approves or rejects / Mfanyakazi anaomba, Admin anakubali au anakataa</p><div class="card"><div id="approvalList"></div></div></div>
+<div id="rbac" class="page"><h2>🔐 Users / Watumiaji - Admin Only</h2><div class="card" style="border:2px solid #2563eb"><h3 style="margin:0">➕ Add Staff / Ongeza Mfanyakazi</h3><p style="font-size:13px;color:#64748b">Jaza hapa, kisha tuma kwa WhatsApp ili niwawekee:</p><label>Name / Jina</label><input placeholder="Neema"><label>Email</label><input placeholder="neema@frah.com"><label>Password</label><input placeholder="neema123"><label>Role</label><select><option>Admin</option><option>Stoo</option><option>Mauzo</option><option>Fedha</option><option>Dereva</option></select><a href="https://wa.me/255617418532?text=Nataka%20kuongeza%20mfanyakazi%20mpya" class="btn btn-blue">➕ Add User / Ongeza - Tuma WhatsApp</a></div><div class="card" style="margin-top:12px"><h3 style="margin:0">Watumiaji Wote (3)</h3><table><tr><th>JINA</th><th>EMAIL</th><th>PASSWORD</th><th>ROLE</th></tr><tr><td><b>Mkurugenzi</b></td><td>admin@frah.com</td><td><b style="color:#b91c1c">frah2026</b></td><td>Admin</td></tr><tr><td><b>Neema</b></td><td>neema@frah.com</td><td><b style="color:#b91c1c">neema123</b></td><td>Fedha</td></tr><tr><td><b>Stoo</b></td><td>stoo@frah.com</td><td><b style="color:#b91c1c">stoo123</b></td><td>Stoo</td></tr></table><p style="font-size:12px;color:#888">Kubadilisha password ya mtu, tuma WhatsApp: "Badilisha password ya Neema kuwa XXXX"</p></div></div>
 
-<div id="page-rbac" class="hidden"><h2>🔐 User Management / Watumiaji - Admin Only</h2><p style="color:#64748b">Admin adds staff here, sees all passwords / Admin anaongeza wafanyakazi hapa, anaona password zote. Staff cannot change own password / Mfanyakazi hawezi kubadilisha mwenyewe.</p>
-<div class="card" style="border:2px solid #2563eb"><h3 style="margin:0">➕ Add Staff / Ongeza Mfanyakazi</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Name / Jina</label><input id="newName" placeholder="Neema"></div><div><label>Email / Barua Pepe</label><input id="newEmail" placeholder="neema@frah.com"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Password / Nenosiri - Admin Sets / Admin Anaweka</label><input id="newPass" placeholder="neema123"></div><div><label>Role / Jukumu</label><select id="newRole"><option value="Admin">Admin - All / Yote</option><option value="Stoo">Stoo - Stock Only / Stoku Tu</option><option value="Mauzo">Mauzo - Sales Only / Mauzo Tu</option><option value="Fedha">Fedha - Finance / Fedha</option><option value="Dereva">Dereva - Driver / Delivery</option></select></div></div><button type="button" class="btn btn-blue" onclick="addUser()">➕ Add User / Ongeza Mtumiaji</button><p id="addUserMsg" style="color:#15803d"></p></div>
-<div class="card" style="margin-top:12px"><h3 style="margin:0">All Users / Watumiaji Wote (<span id="userCount">0</span>)</h3><button type="button" class="btn" style="background:#fef3c7;width:auto;margin:10px 0" onclick="adminResetPass()">🔑 Admin - Change Password / Badilisha Password ya Mtu</button><table><thead><tr><th>NAME / JINA</th><th>EMAIL</th><th>PASSWORD - Admin Only</th><th>ROLE</th><th>PERMISSIONS / RUHUSA</th><th></th></tr></thead><tbody id="usersTable"></tbody></table></div></div>
-
-<div id="page-audit" class="hidden"><h2>🔍 Audit Trail / Activity Log - Cannot Delete / Haiwezi Kufutwa</h2><div class="card"><div id="auditFull"></div><button type="button" class="btn" style="background:#fee2e2;color:#b91c1c" onclick="tryDeleteAudit()">Try Delete Audit / Jaribu Kufuta (Itakataa)</button></div></div>
-
-<div id="page-reports" class="hidden"><h2>📄 Reports / Ripoti - PDF & Excel + Backup</h2><div class="card"><h3 style="margin:0">Download Report / Pakua Ripoti</h3><button type="button" class="btn btn-dark" onclick="downloadExcel()" style="width:auto">📊 Download Excel / Pakua Excel</button> <button type="button" class="btn btn-orange" onclick="printPDF()" style="width:auto">🖨️ Print PDF / Chapisha PDF</button><div id="reportArea" style="margin-top:12px"></div></div><div class="card" style="margin-top:12px"><h3 style="margin:0">💾 Backup / Hifadhi</h3><button type="button" class="btn btn-blue" onclick="downloadBackup()" style="width:auto">⬇️ Download Backup / Pakua Backup</button><p style="font-size:12px;color:#888">Backup ina watumiaji, mauzo, stoku na audit yote / Contains all data</p></div></div>
-
-<div id="page-orderNow" class="hidden"><h2>🛒 Order Now / Agiza Sasa</h2><div class="card"><label>Name / Jina</label><input id="wName" placeholder="Mama Amina"><label>Location / Mahali</label><input id="wPlace" placeholder="Kariakoo"><label>Product / Bidhaa</label><select id="wProduct"><option>Mfuko 5kg - 8,000</option><option>Mfuko 10kg - 15,000</option><option>Gunia 25kg - 35,000</option><option>Gunia 50kg - 65,000</option></select><label>Quantity / Idadi</label><input id="wQty" type="number" value="1"><button type="button" class="btn btn-green" onclick="orderWhatsApp()">💬 Send WhatsApp / Tuma WhatsApp +255 617 418 532</button></div></div>
-
-</div></div>
-<div class="footer"><b>FrAh FOODS - FOCUS & REACH</b><br>📧 frahfoods@gmail.com | 📞 <a href="https://wa.me/255617418532">+255 617 418 532</a><br><div class="social"><a href="https://wa.me/255617418532">💬 WhatsApp</a><a href="https://instagram.com/frahfoods">📸 Instagram</a><a href="https://facebook.com/61596069220017">📘 Facebook</a><a href="https://tiktok.com/@frahfoods">🎵 TikTok</a></div></div>
-<script>
-var USERS=[{name:"Mkurugenzi - Admin",email:"admin@frah.com",pass:"frah2026",role:"Admin"}];
-var ROLE_PAGES={Admin:["dashboard","orders","stock","approval","rbac","audit","reports","orderNow"],Stoo:["dashboard","stock","approval"],Mauzo:["dashboard","orders","approval","orderNow"],Fedha:["dashboard","orders","approval","reports","orderNow"],Dereva:["dashboard","orderNow"]};
-var ROLE_PERM={Admin:"All / Yote",Stoo:"Stock Only / Stoku Tu",Mauzo:"Sales Only / Mauzo Tu",Fedha:"Finance / Fedha",Dereva:"Delivery Only"};
-var currentUser=null;var currentEmail='';
-var DB={orders:[],stockTotal:0,audit:[],approvals:[{id:"REQ-001",by:"Afisa Stoo",item:"1000 Kg Stoku",status:"Inasubiri / Pending"}]};
-function fmt(n){return "TSh "+Number(n||0).toLocaleString('en-US');}
-function nowStr(){var d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+' '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();}
-function findUser(e){for(var i=0;i<USERS.length;i++){if(USERS[i].email==e){return USERS[i];}}return null;}
-function audit(a){var u="System";if(currentUser){u=currentUser.name;} DB.audit.unshift({time:nowStr(),user:u,action:a});if(DB.audit.length>80){DB.audit.pop();} renderAudit();renderNotif();}
-function renderNotif(){var p=0;for(var i=0;i<DB.approvals.length;i++){if(DB.approvals[i].status.indexOf("Inasubiri")>=0||DB.approvals[i].status.indexOf("Pending")>=0){p++;}}document.getElementById("notifCount").innerHTML=p;}
-function doLogin(){var u=document.getElementById("uName").value;u=u.toLowerCase();u=u.split(" ").join("");var p=document.getElementById("uPass").value;var err=document.getElementById("err");var f=findUser(u);if(!f||f.pass!=p){err.innerHTML="❌ Wrong Email or Password / Email au Password sio sahihi";return;}currentUser={name:f.name,role:f.role,pages:ROLE_PAGES[f.role]||["orderNow"]};currentEmail=u;document.getElementById("loginPage").classList.add("hidden");document.getElementById("appPage").classList.remove("hidden");document.getElementById("helloName").innerHTML=currentUser.name;document.getElementById("topAvatar").innerHTML=currentUser.name.charAt(0);document.getElementById("helloRole").innerHTML=currentUser.role;applyRBAC();audit("ALIINGIA / LOGGED IN");render();showPage(currentUser.pages[0],document.getElementById("nav-"+currentUser.pages[0]));}
-function applyRBAC(){var all=["dashboard","orders","stock","approval","rbac","audit","reports","orderNow"];for(var i=0;i<all.length;i++){var b=document.getElementById("nav-"+all[i]);if(b){if(currentUser.pages.indexOf(all[i])>=0){b.style.display="block";}else{b.style.display="none";}}}}
-function logout(){audit("ALITOKA / LOGGED OUT");currentUser=null;document.getElementById("appPage").classList.add("hidden");document.getElementById("loginPage").classList.remove("hidden");}
-function showPage(id,btn){if(currentUser&&currentUser.pages.indexOf(id)<0){alert("⛔ No Permission / Huna Ruhusa - Role: "+currentUser.role);audit("TRIED TO ENTER / ALIJARIBU KUINGIA "+id+" - BLOCKED / IMEZUIWA");return;}var all=["dashboard","orders","stock","approval","rbac","audit","reports","orderNow"];for(var i=0;i<all.length;i++){document.getElementById("page-"+all[i]).classList.add("hidden");}document.getElementById("page-"+id).classList.remove("hidden");if(btn){var btns=document.querySelectorAll(".sidebar button");for(var j=0;j<btns.length;j++){btns[j].classList.remove("active");}btn.classList.add("active");}}
-function addUser(){var n=document.getElementById("newName").value;var e=document.getElementById("newEmail").value;e=e.toLowerCase();var p=document.getElementById("newPass").value;var r=document.getElementById("newRole").value;if(!n||!e||!p){alert("Fill Name, Email and Password / Jaza Jina, Email na Password");return;}if(findUser(e)){alert("Already Exists / Tayari Yupo");return;}USERS.push({name:n,email:e,pass:p,role:r});renderUsers();document.getElementById("addUserMsg").innerHTML="✅ "+n+" Added! / Ameongezwa! Login: "+e+" / "+p;document.getElementById("newName").value="";document.getElementById("newEmail").value="";document.getElementById("newPass").value="";audit("Admin Added / Admin aliongeza "+n+" - "+r);alert("✅ Added! / Ameongezwa!");}
-function adminResetPass(){if(!currentUser||currentUser.role!="Admin"){alert("Admin Only / Admin Tu");return;}var email=prompt("Enter Staff Email / Andika Email ya mfanyakazi:");if(!email){return;}var f=findUser(email.toLowerCase());if(!f){alert("Not Found / Hamna mtu huyo");return;}var np=prompt("New Password / Password mpya ya "+f.name+" ni ipi?");if(!np){return;}f.pass=np;renderUsers();audit("Admin Changed Password / Admin alibadilisha password ya "+f.name);alert("✅ Password ya "+f.name+" sasa ni: "+np);}
-function deleteUser(email){if(email=="admin@frah.com"){alert("Cannot Delete Admin / Huwezi kumfuta Admin");return;}if(confirm("Delete / Kumfuta "+email+"?")){var nu=[];for(var i=0;i<USERS.length;i++){if(USERS[i].email!=email){nu.push(USERS[i]);}}USERS=nu;renderUsers();audit("Admin Deleted / Admin alimfuta "+email);}}
-function renderUsers(){var h="";for(var i=0;i<USERS.length;i++){var u=USERS[i];h+="<tr><td><span class='avatar'>"+u.name.ch
+<div id="audit" class="page"><h2>🔍 Audit / Kumbukumbu - Haiwezi Kufutwa</h2><div class="card"><p><b>Mkurugenzi</b> • Leo
