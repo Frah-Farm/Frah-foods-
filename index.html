@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+1<!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
@@ -12,8 +12,8 @@ header img.logo-img{height:58px;width:auto;border-radius:10px;background:#000}
 nav a{color:#fff;text-decoration:none;margin-left:14px;font-weight:700;font-size:14px}
 nav a.active{color:#ff9119}
 .hero{padding:20px;text-align:center}
-.hero img.hero-logo{width:250px;max-width:80%;border-radius:20px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-.hero h1{font-size:38px;line-height:1.1;margin-top:14px}.hero h1 span{color:#ff9119}
+.hero img.hero-logo{width:420px;max-width:92%;border-radius:20px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.6);display:block;margin:5px auto 0 auto}
+.hero h1{font-size:38px;line-height:1.1;margin-top:16px}.hero h1 span{color:#ff9119}
 .hero p{color:#c8c8cd;margin:12px 0 20px}
 .btn{border:none;padding:14px 22px;border-radius:28px;font-weight:800;cursor:pointer;font-size:16px}
 .btn-orange{background:#ff9119;color:#fff}.btn-white{background:transparent;color:#fff;border:2px solid #fff}
@@ -46,13 +46,11 @@ footer a{color:#25d366;text-decoration:none;font-weight:800}
 <body>
 
 <header>
-  <!-- LOGO HALISI HAPA JUU -->
   <img class="logo-img" src="logo.jpg" alt="FrAh FOODS Logo">
   <nav><a href="#" class="active">BIDHAA</a><a href="#oda">ODA</a><a href="#" onclick="showAdmin()">ADMIN</a></nav>
 </header>
 
 <div class="hero">
-  <!-- LOGO HALISI KUBWA KATIKATI -->
   <img class="hero-logo" src="logo.jpg" alt="FrAh - FOCUS & REACH">
   <h1>VIAZI VISAFI<br><span>SHAMBANI</span></h1>
   <p>Kutoka shambani hadi mlangoni kwako. Safisha, zimechaguliwa, freshi kila siku.</p>
@@ -101,7 +99,6 @@ footer a{color:#25d366;text-decoration:none;font-weight:800}
 </div>
 
 <footer>
-  <!-- LOGO HALISI CHINI PIA -->
   <img src="logo.jpg" alt="FrAh FOODS"><br><br>
   <b>FrAh FOODS • FOCUS & REACH</b><br>
   Viazi Visafi • Kutoka Shambani Hadi Sokoni<br>
@@ -119,4 +116,53 @@ let defaultProducts = [
 ];
 let products = JSON.parse(localStorage.getItem('frah_products') || 'null') || defaultProducts;
 let liked = JSON.parse(localStorage.getItem('frah_liked') || '[]');
-let orders = JSON.parse(localStorage.getItem('frah_orders
+let orders = JSON.parse(localStorage.getItem('frah_orders') || '[]');
+let selectedKg = "10 KG";
+function save(){ localStorage.setItem('frah_products', JSON.stringify(products)); localStorage.setItem('frah_liked', JSON.stringify(liked)); localStorage.setItem('frah_orders', JSON.stringify(orders)); }
+function render(){
+  let html = "";
+  products.forEach((p,i)=>{
+    let isLiked = liked.includes(i) ? "liked" : "";
+    html += `<div class="card"><div class="circle" style="background:${p.color}">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="price">${p.price}</div><div class="likes">❤ ${p.likes} • Oda ${p.orders} • ⭐ 4.8</div><div class="actions"><button class="small like ${isLiked}" onclick="penda(${i})">${isLiked?'❤ Umependa':'♡ Penda'}</button><button class="small order" onclick="agiza(${i})">AGIZA</button></div></div></div>`;
+  });
+  document.getElementById('productList').innerHTML = html;
+  document.getElementById('bidhaaChaguo').innerHTML = products.map((p,i)=>`<option value="${i}">${p.name} - ${p.price}</option>`).join('');
+  document.getElementById('totalLikes').innerText = products.reduce((a,p)=>a+p.likes,0);
+  document.getElementById('totalOrders').innerText = orders.length + products.reduce((a,p)=>a+p.orders,0);
+  document.getElementById('ordersList').innerHTML = orders.length ? orders.map((o,idx)=>`<div>${idx+1}. <b>${o.bidhaa}</b> - ${o.kg} - ${o.jina} - ${o.simu} - ${o.mtaa}</div>`).join('') : "Hakuna oda bado.";
+}
+function penda(i){ if(liked.includes(i)){ liked = liked.filter(x=>x!==i); products[i].likes--; } else{ liked.push(i); products[i].likes++; } save(); render(); }
+function agiza(i){ document.getElementById('bidhaaChaguo').value = i; document.getElementById('oda').scrollIntoView({behavior:'smooth'}); }
+function chaguaKg(btn,kg){ selectedKg = kg; document.querySelectorAll('.kg-row button').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); }
+function tumaOda(){
+  let jina=document.getElementById('jina').value.trim();
+  let simu=document.getElementById('simu').value.trim();
+  let mtaa=document.getElementById('mtaa').value.trim();
+  if(!jina || !simu || !mtaa){ alert("Tafadhali jaza Jina, Namba na Mahali."); return; }
+  let idx = document.getElementById('bidhaaChaguo').value;
+  let bidhaa = products[idx].name;
+  products[idx].orders++; orders.push({jina,simu,mtaa,bidhaa,kg:selectedKg});
+  save(); render();
+  document.getElementById('odaMsg').innerText = "✅ Asante "+jina+"! Oda yako ya "+bidhaa+" ("+selectedKg+") imepokelewa. Tutakupigia "+simu+" kuthibitisha.";
+  let msg = encodeURIComponent("Habari FrAh! Nataka kuagiza: "+bidhaa+" - "+selectedKg+" | Jina: "+jina+" | Simu: "+simu+" | Mahali: "+mtaa);
+  window.open("https://wa.me/255617418532?text="+msg, "_blank");
+}
+function showAdmin(){
+  let pass = prompt("Weka Neno la Siri la Admin (jaribu: frah123)");
+  if(pass==="frah123"){ document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('adminBox').scrollIntoView({behavior:'smooth'}); }
+  else if(pass!==null){ alert("Neno la siri si sahihi."); }
+}
+function ongezaBidhaa(){
+  let n=document.getElementById('newName').value.trim();
+  let p=document.getElementById('newPrice').value.trim();
+  let e=document.getElementById('newEmoji').value.trim() || "🛒";
+  if(!n || !p){ alert("Jaza Jina na Bei ya bidhaa."); return; }
+  products.push({name:n.toUpperCase(), price:p, emoji:e, color:"#ff9119", likes:0, orders:0});
+  save(); render(); alert("✅ Bidhaa mpya '"+n+"' imeongezwa! Sasa wateja wanaiona.");
+  document.getElementById('newName').value=""; document.getElementById('newPrice').value="";
+}
+function futaOda(){ if(confirm("Futa oda zote?")){ orders=[]; save(); render(); } }
+render();
+</script>
+</body>
+</html>
