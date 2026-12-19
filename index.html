@@ -7,12 +7,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#08080a;color:#fff}
-header{background:#08080a;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff9119;position:sticky;top:0;z-index:10}
-.logo{font-size:32px;font-weight:900;color:#dcdfe6}.logo span{color:#ff9119;font-size:18px}
-nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:700;font-size:14px}
+header{background:#08080a;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff9119;position:sticky;top:0;z-index:10}
+header img.logo-img{height:58px;width:auto;border-radius:10px;background:#000}
+nav a{color:#fff;text-decoration:none;margin-left:14px;font-weight:700;font-size:14px}
 nav a.active{color:#ff9119}
-.hero{padding:35px 20px}
-.hero h1{font-size:42px;line-height:1.1}.hero h1 span{color:#ff9119}
+.hero{padding:20px;text-align:center}
+.hero img.hero-logo{width:250px;max-width:80%;border-radius:20px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.hero h1{font-size:38px;line-height:1.1;margin-top:14px}.hero h1 span{color:#ff9119}
 .hero p{color:#c8c8cd;margin:12px 0 20px}
 .btn{border:none;padding:14px 22px;border-radius:28px;font-weight:800;cursor:pointer;font-size:16px}
 .btn-orange{background:#ff9119;color:#fff}.btn-white{background:transparent;color:#fff;border:2px solid #fff}
@@ -37,6 +38,7 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;ba
 .admin h2{color:#ffc83c}
 .orders{background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:12px;font-size:14px}
 footer{background:#000;padding:25px 20px;text-align:center}
+footer img{width:140px;border-radius:14px;background:#000}
 footer a{color:#25d366;text-decoration:none;font-weight:800}
 .hidden{display:none}
 </style>
@@ -44,11 +46,14 @@ footer a{color:#25d366;text-decoration:none;font-weight:800}
 <body>
 
 <header>
-  <div class="logo">FrAh <span>FOODS</span></div>
+  <!-- LOGO HALISI HAPA JUU -->
+  <img class="logo-img" src="logo.jpg" alt="FrAh FOODS Logo">
   <nav><a href="#" class="active">BIDHAA</a><a href="#oda">ODA</a><a href="#" onclick="showAdmin()">ADMIN</a></nav>
 </header>
 
 <div class="hero">
+  <!-- LOGO HALISI KUBWA KATIKATI -->
+  <img class="hero-logo" src="logo.jpg" alt="FrAh - FOCUS & REACH">
   <h1>VIAZI VISAFI<br><span>SHAMBANI</span></h1>
   <p>Kutoka shambani hadi mlangoni kwako. Safisha, zimechaguliwa, freshi kila siku.</p>
   <button class="btn btn-orange" onclick="document.getElementById('oda').scrollIntoView({behavior:'smooth'})">AGIZA SASA →</button>
@@ -67,7 +72,6 @@ footer a{color:#25d366;text-decoration:none;font-weight:800}
   <p style="color:#aaa;margin-top:8px">1. Chagua Kg &nbsp; → &nbsp; 2. Weka Oda + Namba &nbsp; → &nbsp; 3. Tunakuletea Mlangoni</p>
 </div>
 
-<!-- Fomu ya Oda -->
 <div class="form-card" id="oda">
   <h2>WEKA ODA YAKO HAPA</h2>
   <p>Jaza fomu, tutakupigia kuthibitisha oda.</p>
@@ -85,10 +89,34 @@ footer a{color:#25d366;text-decoration:none;font-weight:800}
   <p id="odaMsg" style="color:green;font-weight:800;margin-top:10px"></p>
 </div>
 
-<!-- Admin -->
 <div class="admin hidden" id="adminBox">
   <h2>SEHEMU YA ADMIN - WEWE MWENYEWE</h2>
   <p style="margin:8px 0">Mtaji ukiongezeka, ongeza bidhaa hapa. Inaonekana mara moja kwa wateja.</p>
   <label style="color:#fff">JINA LA BIDHAA</label><input id="newName" placeholder="Mfano: Sukari">
   <label style="color:#fff">BEI</label><input id="newPrice" placeholder="Mfano: TSh 8,000">
-  <label style="color:#fff">RANGI / EMOJI</label><input
+  <label style="color:#fff">RANGI / EMOJI</label><input id="newEmoji" placeholder="Mfano: 🥔 au 🍚" value="🛒">
+  <br><br><button class="btn btn-orange" onclick="ongezaBidhaa()">+ HIFADHI BIDHAA</button>
+  <div class="orders"><b>ODA ZOTE ZA WATEJA:</b><div id="ordersList">Hakuna oda bado.</div>
+  <br><button onclick="futaOda()" style="padding:8px 12px;border-radius:10px;border:1px solid #ddd;cursor:pointer">Futa Oda Zote</button></div>
+</div>
+
+<footer>
+  <!-- LOGO HALISI CHINI PIA -->
+  <img src="logo.jpg" alt="FrAh FOODS"><br><br>
+  <b>FrAh FOODS • FOCUS & REACH</b><br>
+  Viazi Visafi • Kutoka Shambani Hadi Sokoni<br>
+  +255 617 418 532 • @frahfoods<br><br>
+  <a href="https://wa.me/255617418532?text=Nataka%20kuagiza%20FrAh">WhatsApp Oda →</a>
+</footer>
+
+<script>
+let defaultProducts = [
+  {name:"VIAZI VISAFI", price:"10 KG - TSh 22,000", emoji:"🥔", color:"#a5692d", likes:842, orders:310},
+  {name:"MCHELE SAFI", price:"10 KG - TSh 32,000", emoji:"🍚", color:"#169146", likes:1204, orders:512},
+  {name:"UNGA WA UHAKIKA", price:"5 KG - TSh 14,000", emoji:"🌾", color:"#c8a046", likes:658, orders:220},
+  {name:"MAFUTA SAFI", price:"3 L - TSh 28,000", emoji:"💧", color:"#d29b19", likes:930, orders:401},
+  {name:"TOMATO SAUCE", price:"500g - TSh 6,500", emoji:"🍅", color:"#d72828", likes:512, orders:189}
+];
+let products = JSON.parse(localStorage.getItem('frah_products') || 'null') || defaultProducts;
+let liked = JSON.parse(localStorage.getItem('frah_liked') || '[]');
+let orders = JSON.parse(localStorage.getItem('frah_orders
