@@ -1,49 +1,94 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FrAh FOODS V8</title>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrAh FOODS - Viazi Visafi & Bidhaa Zote</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9;color:#0f172a}
-a{color:#2563eb}.btn{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;border-radius:11px;text-decoration:none;font-weight:800;margin-top:12px}
-.btn-g{background:#16a34a}.btn-d{background:#0f172a}
-.login{min-height:100vh;background:#fff;display:grid;grid-template-columns:1fr 1fr}
-.brand{background:#0f172a;color:#fff;padding:30px}.brand h1{font-size:30px;line-height:1.2}
-.box{padding:26px;max-width:400px;margin:auto;width:100%}
-label{display:block;font-size:12px;font-weight:800;color:#64748b;margin:12px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px}
-.top{background:#fff;padding:14px 16px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center}
-.menu{background:#fff;padding:10px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0}
-.menu a{background:#eff6ff;padding:9px 12px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px}
-.main{padding:14px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:15px;margin-bottom:12px}
-.kpi{font-size:22px;font-weight:800}.small{font-size:12px;color:#64748b}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px;border-bottom:1px solid #eee;text-align:left}
-.pill{background:#dcfce7;color:#166534;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.pill2{background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.page{display:none}.page:target{display:block}
-#app{display:none}#app:target{display:block}#app:target~#login{display:none}
-#dashboard{display:block}.page:target~#dashboard{display:none}
-.foot{background:#0f172a;color:#fff;text-align:center;padding:20px;line-height:1.8;margin-top:10px}.foot a{color:#fff}
-@media(max-width:700px){.login{grid-template-columns:1fr}.brand{padding:20px}.brand p{display:none}}
-</style></head><body>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#08080a;color:#fff}
+header{background:#08080a;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff9119;position:sticky;top:0;z-index:10}
+.logo{font-size:32px;font-weight:900;color:#dcdfe6}.logo span{color:#ff9119;font-size:18px}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:700;font-size:14px}
+nav a.active{color:#ff9119}
+.hero{padding:35px 20px}
+.hero h1{font-size:42px;line-height:1.1}.hero h1 span{color:#ff9119}
+.hero p{color:#c8c8cd;margin:12px 0 20px}
+.btn{border:none;padding:14px 22px;border-radius:28px;font-weight:800;cursor:pointer;font-size:16px}
+.btn-orange{background:#ff9119;color:#fff}.btn-white{background:transparent;color:#fff;border:2px solid #fff}
+.btn-green{background:#25d366;color:#fff;width:100%}
+.btn-gold{background:#ffc83c;color:#000;width:100%}
+.section{padding:10px 20px 20px}
+.card{background:#141418;border:2px solid #3a3a44;border-radius:20px;padding:16px;margin-bottom:16px;display:flex;gap:14px;align-items:center}
+.circle{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:2px solid #fff}
+.info{flex:1}.info h3{font-size:19px}.price{color:#ffc83c;font-weight:800;margin:4px 0}.likes{color:#ff7878;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.small{padding:9px 14px;border-radius:20px;border:none;font-weight:700;cursor:pointer}
+.like{background:#282832;color:#fff}.like.liked{background:#ff3b3b}
+.order{background:#ff9119;color:#fff}
+.form-card{background:#fff;color:#111;border-radius:20px;padding:18px;margin:10px 20px}
+.form-card h2{color:#111}.form-card p{color:#666;font-size:14px;margin:6px 0 14px}
+label{font-size:12px;font-weight:800;display:block;margin-top:12px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;background:#f5f5f8;margin-top:5px;font-size:15px}
+.kg-row{display:flex;gap:10px;margin-top:6px}
+.kg-row button{flex:1;padding:12px;border-radius:12px;border:1px solid #ddd;background:#f5f5f8;font-weight:800;cursor:pointer}
+.kg-row button.sel{background:#ff9119;color:#fff}
+.admin{background:#121218;padding:20px;border-top:3px solid #ffc83c}
+.admin h2{color:#ffc83c}
+.orders{background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:12px;font-size:14px}
+footer{background:#000;padding:25px 20px;text-align:center}
+footer a{color:#25d366;text-decoration:none;font-weight:800}
+.hidden{display:none}
+</style>
+</head>
+<body>
 
-<div id="app">
-<div class="top"><b>🍟 FrAh FOODS - V8</b><span>👤 Mkurugenzi | Admin</span></div>
-<div class="menu"><a href="#dashboard">📊 Dashboard</a><a href="#orders">🧾 Orders</a><a href="#stock">📦 Stock</a><a href="#approval">✅ Approval</a><a href="#users">🔐 Users</a><a href="#reports">📄 Reports</a><a href="#login">🚪 Toka</a></div>
-<div class="main">
+<header>
+  <div class="logo">FrAh <span>FOODS</span></div>
+  <nav><a href="#" class="active">BIDHAA</a><a href="#oda">ODA</a><a href="#" onclick="showAdmin()">ADMIN</a></nav>
+</header>
 
-<div id="approval" class="page"><h2>✅ Approval</h2><div class="card"><b>REQ-001 - Afisa Stoo - 1000 Kg</b> <span class="pill2">Pending</span><p class="small">Mahitaji ya stoo. Kubali kupitia WhatsApp:</p><a class="btn btn-g" href="https://wa.me/255617418532?text=Nimekubali%20REQ-001">✅ Kubali - WhatsApp</a><a class="btn btn-d" href="https://wa.me/255617418532?text=Nimekataa%20REQ-001">❌ Kataa</a></div></div>
+<div class="hero">
+  <h1>VIAZI VISAFI<br><span>SHAMBANI</span></h1>
+  <p>Kutoka shambani hadi mlangoni kwako. Safisha, zimechaguliwa, freshi kila siku.</p>
+  <button class="btn btn-orange" onclick="document.getElementById('oda').scrollIntoView({behavior:'smooth'})">AGIZA SASA →</button>
+  <button class="btn btn-white" onclick="document.getElementById('bidhaa').scrollIntoView({behavior:'smooth'})">ONA BEI</button>
+  <p style="margin-top:14px">❤ Wateja <b id="totalLikes">0</b> wamependa • Oda <b id="totalOrders">0</b> zimetumwa</p>
+</div>
 
-<div id="orders" class="page"><h2>🧾 Orders</h2><div class="card"><label>Jina la mteja</label><input placeholder="Mama Amina"><label>Mahali</label><input placeholder="Kariakoo"><label>Bidhaa</label><select><option>Mfuko 5kg - 8,000</option><option>Mfuko 10kg - 15,000</option><option>Gunia 25kg - 35,000</option><option>Gunia 50kg - 65,000</option></select><a class="btn" href="https://wa.me/255617418532?text=Nataka%20kuagiza">＋ Tuma Agizo WhatsApp</a></div><div class="card"><h3>Orodha</h3><table><tr><th>Mteja</th><th>Bidhaa</th><th>Jumla</th></tr><tr><td>Mama Amina</td><td>Mfuko 10kg x2</td><td>TSh 30,000</td></tr></table></div></div>
+<div class="section" id="bidhaa">
+  <h2>BIDHAA ZETU • Chagua, Penda, Agiza</h2>
+  <div id="productList"></div>
+  <button class="btn btn-gold" onclick="showAdmin()">+ ONGEZA BIDHAA MPYA (Admin tu)</button>
+</div>
 
-<div id="stock" class="page"><h2>📦 Stock</h2><div class="card"><div class="small">STOCK ILIYOPO</div><div class="kpi">1,980 Kg</div><div class="small">Mbeya - Tani 2</div></div><div class="card"><label>Omba Stock (Kg)</label><input placeholder="1000"><a class="btn btn-d" href="https://wa.me/255617418532?text=Ninaomba%20Stock%201000Kg">📩 Tuma Ombi WhatsApp</a></div></div>
+<div class="section">
+  <h2>JINSI INAVYOFANYA KAZI</h2>
+  <p style="color:#aaa;margin-top:8px">1. Chagua Kg &nbsp; → &nbsp; 2. Weka Oda + Namba &nbsp; → &nbsp; 3. Tunakuletea Mlangoni</p>
+</div>
 
-<div id="users" class="page"><h2>🔐 Users</h2><div class="card"><table><tr><th>Jina</th><th>Email</th><th>Password</th><th>Idara</th></tr><tr><td><b>Mkurugenzi</b></td><td>admin@frah.com</td><td><b>frah2026</b></td><td>Admin</td></tr><tr><td>Neema</td><td>neema@frah.com</td><td><b>neema123</b></td><td>Fedha</td></tr><tr><td>Afisa Stoo</td><td>stoo@frah.com</td><td><b>stoo123</b></td><td>Stoo</td></tr></table></div></div>
+<!-- Fomu ya Oda -->
+<div class="form-card" id="oda">
+  <h2>WEKA ODA YAKO HAPA</h2>
+  <p>Jaza fomu, tutakupigia kuthibitisha oda.</p>
+  <label>JINA LAKO KAMILI</label><input id="jina" placeholder="Mfano: Juma Mwalimu">
+  <label>NAMBA YA SIMU</label><input id="simu" placeholder="Mfano: 0617 418 532">
+  <label>MAHALI / MTAA</label><input id="mtaa" placeholder="Mfano: Sinza, Dar es Salaam">
+  <label>CHAGUA BIDHAA</label><select id="bidhaaChaguo"></select>
+  <label>CHAGUA KG / UKUBWA</label>
+  <div class="kg-row">
+    <button type="button" onclick="chaguaKg(this,'5 KG')">5 KG</button>
+    <button type="button" class="sel" onclick="chaguaKg(this,'10 KG')">10 KG</button>
+    <button type="button" onclick="chaguaKg(this,'25 KG')">25 KG</button>
+  </div>
+  <br><button class="btn btn-green" onclick="tumaOda()">TUMA ODA →</button>
+  <p id="odaMsg" style="color:green;font-weight:800;margin-top:10px"></p>
+</div>
 
-<div id="reports" class="page"><h2>📄 Reports</h2><div class="card"><p>Sales: <b>TSh 30,000</b><br>Stock: <b>1,980 Kg</b><br>Orders: <b>1</b><br>Faida: <b>TSh 12,000</b></p><a class="btn btn-d" href="https://wa.me/255617418532?text=Nataka%20Ripoti">📊 Tuma Ripoti WhatsApp</a></div></div>
-
-<div id="dashboard" class="page"><h2>Dashboard</h2><div class="card"><div class="small">STOCK</div><div class="kpi">1,980 Kg</div><div class="small">Mbeya - Tani 2</div></div><div class="card"><div class="small">SALES / MAUZO</div><div class="kpi">TSh 30,000</div><div class="small">Agizo 1</div></div><div class="card"><div class="small">PROFIT / FAIDA</div><div class="kpi">TSh 12,000</div><div class="small">Admin Only</div></div><div class="card"><h3>📌 Taarifa</h3><p class="small"><b>Mkurugenzi</b> - ALIINGIA<br><b>Afisa Stoo</b> - ALIOMBA 1000 Kg<br><b>REQ-001</b> - <span class="pill2">Pending</span></p><a class="btn" href="#approval">Fungua Approval →</a></div><div class="card"><h3>🛒 Agiza Sasa</h3><a class="btn btn-g" href="https://wa.me/255617418532?text=Habari%20FrAh,%20nataka%20kuagiza">💬 WhatsApp +255 617 418 532</a></div></div>
-
-<div class="foot"><b>FrAh FOODS - FOCUS & REACH</b><br>📧 frahfoods@gmail.com | 📞 +255 617 418 532<br><a href="https://instagram.com/frahfoods">Instagram</a> • <a href="https://facebook.com/61596069220017">Facebook</a> • <a href="https://tiktok.com/@frahfoods">TikTok</a></div>
-</div></div>
-
-<div id="login"><div class="login"><div class="brand"><div style="font-size:22px;font-weight:800">🍟 FrAh FOODS</div><div style="color:#fdba74;letter-spacing:3px;font-size:12px;font-weight:800">FOCUS & REACH</div><h1>Kutoka Shambani<br>Hadi Sokoni.</h1><p>Mfumo wa usimamizi wa kampuni. Stock • Mauzo • Fedha • Wafanyakazi • Idhini • Audit</p></div><div class="box"><h2 style="text-align:center">Karibu / Welcome</h2><p style="text-align:center" class="small">V8 - Nyepesi, Inafanya kazi kwenye simu zote</p><label>Email</label><input value="admin@frah.com"><label>Password</label><input type="password" value="frah2026"><a class="btn" href="#app" style="padding:14px;font-size:16px">INGIA / SIGN IN →</a><div style="background:#eff6ff;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.6"><b>Demo:</b><br>Admin: admin@frah.com / frah2026<br>Stoo: stoo@frah.com / stoo123<br>Fedha: neema@frah.com / neema123</div><p class="small" style="text-align:center">Haina JavaScript - Itaingia hata Save data ikiwa ON</p></div></div><div class="foot"><b>FrAh FOODS - FOCUS & REACH</b><br>📧 frahfoods@gmail.com | 📞 +255 617 418 532</div></div>
-
-</body></html>
+<!-- Admin -->
+<div class="admin hidden" id="adminBox">
+  <h2>SEHEMU YA ADMIN - WEWE MWENYEWE</h2>
+  <p style="margin:8px 0">Mtaji ukiongezeka, ongeza bidhaa hapa. Inaonekana mara moja kwa wateja.</p>
+  <label style="color:#fff">JINA LA BIDHAA</label><input id="newName" placeholder="Mfano: Sukari">
+  <label style="color:#fff">BEI</label><input id="newPrice" placeholder="Mfano: TSh 8,000">
+  <label style="color:#fff">RANGI / EMOJI</label><input
