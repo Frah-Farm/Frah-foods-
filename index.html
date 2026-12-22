@@ -3,46 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frah Foods - Potatoes System + Login</title>
+<title>Frah Foods - Potatoes System</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fdf6ec;color:#222}
+body{background:#fdf6ec}
 header{background:#1a1a1a;color:#fff;padding:15px;text-align:center}
 header img{width:90px;border-radius:12px}
-header h1{font-size:26px} header h1 span{color:#f5a623}
-.hero{background:#f5a623;padding:22px;text-align:center}
-.btn{background:#1a1a1a;color:#fff;padding:11px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:3px}
+header h1 span{color:#f5a623}
+.hero{background:#f5a623;padding:20px;text-align:center}
+.btn{background:#1a1a1a;color:#fff;padding:12px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:3px;width:100%}
 .btn-green{background:#27ae60}.btn-red{background:#c0392b}
 .container{max-width:1000px;margin:auto;padding:15px}
 .card{background:#fff;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .green{background:#d4f8d4}.orange{background:#ffe3b3}.grey{background:#eee}.blue{background:#dbeafe}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 .progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:#2ecc71;transition:.4s}
-.dept{border-left:5px solid #f5a623}
-.lock{font-size:22px}
-footer{text-align:center;padding:20px;color:#777}
-#loginBox{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:15px}
+.progress div{height:100%;background:#2ecc71}
+#loginBox{position:fixed;inset:0;background:#1a1a1a;display:flex;align-items:center;justify-content:center;z-index:99;padding:15px}
 #loginBox>div{background:#fff;width:100%;max-width:380px;padding:22px;border-radius:14px;text-align:center}
 </style>
 </head>
 <body>
 
 <header>
-<img src="logo.jpg" alt="Frah Foods">
-<h1>Fr<span>Ah</span> FOODS</h1>
-<p>FOCUS & REACH | POTATOES SYSTEM</p>
+<img src="logo.jpg"><h1>Fr<span>Ah</span> FOODS</h1><p>FOCUS & REACH | POTATOES SYSTEM</p>
 </header>
 
-<!-- LOGIN POPUP -->
+<!-- LOGIN - SASA INAONEKANA MARA ZOTE -->
 <div id="loginBox">
 <div>
 <img src="logo.jpg" style="width:80px;border-radius:10px">
-<h2 style="margin:10px 0">Ingia - Frah Foods</h2>
-<p style="color:#666;font-size:14px">Chagua idara yako, ingiza password</p>
+<h2 style="margin:10px 0">Ingia Kwenye Idara</h2>
+<p style="color:#666;font-size:14px">Chagua idara, kisha andika password</p>
+<label style="text-align:left;display:block;font-weight:bold;margin-top:10px">1. Chagua Idara:</label>
 <select id="loginDept">
 <option value="admin">Meneja / Admin</option>
 <option value="receiving">1. Receiving</option>
@@ -56,36 +52,31 @@ footer{text-align:center;padding:20px;color:#777}
 <option value="storage">9. Storage</option>
 <option value="dispatch">10. Dispatch</option>
 </select>
-<input id="loginPass" type="password" placeholder="Password">
-<button class="btn" style="width:100%" onclick="doLogin()">INGIA →</button>
-<p id="loginError" style="color:red;margin-top:8px;font-size:13px"></p>
-<p style="margin-top:12px;font-size:12px;color:#888">Jaribu: admin / admin123<br>Mfanyakazi: washing / washing123</p>
+<label style="text-align:left;display:block;font-weight:bold">2. Password:</label>
+<input id="loginPass" type="password" placeholder="Andika password hapa">
+<label><input type="checkbox" onclick="document.getElementById('loginPass').type=this.checked?'text':'password'" style="width:auto"> Onyesha password</label>
+<button class="btn" onclick="doLogin()" style="margin-top:10px;background:#f5a623;color:#000">INGIA →</button>
+<p id="loginError" style="color:red;margin-top:8px;font-weight:bold"></p>
+<button onclick="clearAll()" style="background:none;border:none;color:blue;text-decoration:underline;margin-top:10px;cursor:pointer">Kama bado inagoma, bonyeza hapa kufuta kumbukumbu</button>
+<p style="margin-top:12px;font-size:12px;color:#888;background:#fdf6ec;padding:10px;border-radius:8px">
+<b>Password za kujaribu:</b><br>Admin: admin123<br>Receiving: receiving123<br>Washing: washing123
+</p>
 </div>
 </div>
 
 <div class="hero">
 <h2>🥔 Mfumo wa Potatoes - Idara 10</h2>
-<p>Umeingia kama: <b id="whoIs">-</b> | <span id="myDeptBadge" class="badge blue"></span></p>
-<button class="btn" onclick="logout()">Toka / Badilisha Idara</button>
-<button class="btn btn-green" onclick="showForm()">+ Ingiza Mzigo Mpya</button>
+<p>Umeingia kama: <b id="whoIs">-</b></p>
+<button class="btn" style="width:auto;background:#1a1a1a" onclick="logout()">Toka / Badilisha Idara</button>
+<button class="btn btn-green" style="width:auto" onclick="showForm()">+ Ingiza Mzigo Mpya</button>
 </div>
 
 <div class="container">
-<div class="card"><h3>📊 Muhtasari</h3><p>Mizigo Hai: <b id="totalBatch">0</b> | Imekamilika: <b id="doneBatch">0</b></p><div class="progress"><div id="progressBar"></div></div><p id="progressText"></p></div>
-
-<div class="card" id="newForm" style="display:none">
-<h3>📝 Ingiza Mzigo Mpya - Ruhusiwa kwa Receiving & Admin tu</h3>
-<input id="supplier" placeholder="Jina la Supplier / Shamba">
-<input id="kg" type="number" placeholder="Kg za kwanza">
-<select id="source"><option>Shamba - Mbeya</option><option>Shamba - Iringa</option><option>Shamba - Njombe</option><option>Soko - Mengine</option></select>
-<button class="btn" onclick="addBatch()">Anza → Receiving</button>
-</div>
-
+<div class="card"><h3>📊 Muhtasari</h3><p>Mizigo: <b id="totalBatch">0</b> | Imekamilika: <b id="doneBatch">0</b></p><div class="progress"><div id="progressBar"></div></div><p id="progressText"></p></div>
+<div class="card" id="newForm" style="display:none"><h3>📝 Mzigo Mpya</h3><input id="supplier" placeholder="Supplier / Shamba"><input id="kg" type="number" placeholder="Kg"><select id="source"><option>Mbeya</option><option>Iringa</option><option>Njombe</option></select><button class="btn btn-green" onclick="addBatch()">Anza → Receiving</button></div>
 <div id="batches"></div>
 <div class="card"><h3>🏭 Idara 10</h3><div class="grid" id="deptList"></div></div>
-<div class="card"><h3>📞 Mawasiliano</h3><p>WhatsApp: +255 000 000 000 | info@frahfoods.co.tz | Dar es Salaam</p></div>
 </div>
-<footer>© 2026 Frah Foods - Potatoes Only</footer>
 
 <script>
 const USERS = {
@@ -94,61 +85,4 @@ receiving:{pass:"receiving123",label:"1. Receiving",step:0},
 inspection:{pass:"inspection123",label:"2. Inspection",step:1},
 washing:{pass:"washing123",label:"3. Washing",step:2},
 drying:{pass:"drying123",label:"4. Drying",step:3},
-grading:{pass:"grading123",label:"5. Grading",step:4},
-weighing:{pass:"weighing123",label:"6. Weighing",step:5},
-packaging:{pass:"packaging123",label:"7. Packaging",step:6},
-quality:{pass:"quality123",label:"8. Quality Control",step:7},
-storage:{pass:"storage123",label:"9. Storage",step:8},
-dispatch:{pass:"dispatch123",label:"10. Dispatch",step:9}
-};
-let currentUser = localStorage.getItem('frah_user') || null;
-let batches = JSON.parse(localStorage.getItem('frah_batches')||'[]');
-const depts=[
-["1. Receiving","Kupokea viazi","Pokea, andika supplier, kg na tarehe"],
-["2. Inspection","Kuchagua viazi bora","Toa viazi vilivyo oza / vilivyokatika"],
-["3. Washing","Kuosha viazi","Osha matope na uchafu"],
-["4. Drying","Kukausha viazi","Kausha vizuri ili visioze"],
-["5. Grading","Kupanga kwa size","Small / Medium / Large / Jumbo"],
-["6. Weighing","Kupima uzito","Pima kg halisi baada ya kukausha"],
-["7. Packaging","Kufungasha","Mifuko 5kg, 10kg, 25kg, 50kg"],
-["8. Quality Control","Kukagua ubora","Kagua mwisho kabla ya kuhifadhi"],
-["9. Storage","Kuhifadhi bidhaa","Weka store - baridi, kavu"],
-["10. Dispatch","Kusafirisha bidhaa","Tuma kwa mteja, andika gari & risiti"]
-];
-function doLogin(){
-  let u=document.getElementById('loginDept').value;
-  let p=document.getElementById('loginPass').value;
-  if(USERS[u] && USERS[u].pass===p){
-    currentUser=u; localStorage.setItem('frah_user',u);
-    document.getElementById('loginBox').style.display='none'; render();
-  } else { document.getElementById('loginError').innerText='Password sio sahihi! Jaribu tena.'; }
-}
-function logout(){ localStorage.removeItem('frah_user'); location.reload(); }
-function canAct(step){
-  if(!currentUser) return false;
-  if(currentUser==='admin') return true;
-  return USERS[currentUser].step===step;
-}
-function renderDepts(){
-  document.getElementById('deptList').innerHTML=depts.map((d,idx)=>`
-  <div class="card dept"><b>${d[0]}</b><br><small>${d[1]}</small><p>${d[2]}</p>
-  <span class="badge grey">${batches.filter(b=>b.step===idx).length} mzigo hapa</span>
-  <span class="badge ${currentUser && USERS[currentUser].step===idx?'green':''}">${currentUser && USERS[currentUser].step===idx?'⭐ Idara Yako':''}</span></div>`).join('');
-}
-function render(){
-  if(!currentUser){ document.getElementById('loginBox').style.display='flex'; return; }
-  document.getElementById('loginBox').style.display='none';
-  document.getElementById('whoIs').innerText=USERS[currentUser].label;
-  document.getElementById('myDeptBadge').innerText = currentUser==='admin' ? 'Unaweza kufanya kila kitu' : 'Unaweza kushughulikia '+USERS[currentUser].label+' tu';
-  renderDepts();
-  let box=document.getElementById('batches');
-  if(batches.length==0){box.innerHTML='<div class="card">Hakuna mzigo bado.</div>'}
-  else{
-    box.innerHTML=batches.map((b,i)=>{
-      let isMine = canAct(b.step);
-      let isDone = b.step>=10;
-      return `<div class="card">
-      <b>🥔 Mzigo #${b.id} - ${b.supplier}</b> ${isDone?'<span class="badge green">✅ IMEKAMILIKA</span>':'<span class="badge orange">'+depts[b.step][0]+'</span>'}
-      <p>Kg: ${b.kg} kg | Toka: ${b.source} | ${b.date} | <b>Mshughulikiaji wa mwisho:</b> ${b.lastBy||'-'}</p>
-      <div class="progress"><div style="width:${(Math.min(b.step,10)/10)*100}%"></div></div>
-      <p>${isDone?'Mzigo um
+grading:{pass:"grading123",label:"5.
