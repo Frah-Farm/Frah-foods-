@@ -3,115 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101114">
-<title>Frah Foods | Mfumo wa Uendeshaji - Kamili</title>
+<title>Frah Foods - Mfumo Mweupe</title>
 <style>
-  /* ============================================
-     FRAH FOODS - MFUMO KAMILI WA VIAZI
-     Idara 10 + Dashboard ya kila idara
-     + Log ya kuingia / kutoka
-     ============================================ */
-  :root{
-    --bg:#101114;
-    --panel:#191b20;
-    --panel2:#20232a;
-    --line:#30343d;
-    --text:#f5f6f8;
-    --muted:#a3a8b3;
-    --orange:#ff8a24;
-    --orange2:#ffad5c;
-    --green:#38c98a;
-    --red:#ff6262;
-    --blue:#70a9ff;
-    --radius:17px;
-    --shadow:0 16px 45px rgba(0,0,0,.35);
-  }
-  *{ box-sizing:border-box; }
-  body{
-    margin:0;
-    background: radial-gradient(circle at 80% 0%, #302013 0, transparent 28%), var(--bg);
-    color:var(--text);
-    font:15px/1.5 Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  }
-  button, input, select, textarea{ font:inherit; }
-  button{ cursor:pointer; }
-  .hidden{ display:none !important; }
-  .muted{ color:var(--muted); }
-  .small{ font-size:12px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ffffff;color:#111;font-family:Arial,sans-serif}
+.hidden{display:none!important}
+header{background:#ff8a24;padding:16px;text-align:center;color:#fff}
+header h1{font-size:26px} header p{font-size:13px;opacity:.9}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:#fff}
+.login-card{width:100%;max-width:480px;background:#fff;border:2px solid #ff8a24;border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.login-card h1{font-size:26px;margin:8px 0} .login-card p{color:#555;margin-bottom:14px}
+.box{background:#fff7ed;border:1px solid #ffd9ae;border-radius:12px;padding:12px;font-size:13px;line-height:1.8;margin:12px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px;font-size:14px}
+input,select{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size:16px;background:#fff;color:#111}
+input:focus,select:focus{border-color:#ff8a24;outline:none}
+.btn{border:0;border-radius:10px;padding:13px 16px;font-weight:bold;cursor:pointer;width:100%}
+.btn-orange{background:#ff8a24;color:#fff;font-size:17px;margin-top:18px}
+.btn-dark{background:#111;color:#fff}
+.btn-green{background:#27ae60;color:#fff}
+.btn-blue{background:#2980b9;color:#fff}
+.app{max-width:1050px;margin:auto;padding:16px}
+.topbar{background:#fff7ed;border:2px solid #ff8a24;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border:2px solid #eee;border-radius:12px;padding:14px;text-align:center}
+.stat b{font-size:28px;display:block}
+.card{background:#fff;border:2px solid #eee;border-radius:14px;padding:16px;margin:12px 0}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#ffe3b3}
+.green{background:#d4f8d4}.grey{background:#eee}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tab{padding:10px 14px;border-radius:20px;border:2px solid #ddd;background:#fff;cursor:pointer;font-weight:bold}
+.tab.active{background:#111;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #ddd;padding:9px;text-align:left} th{background:#111;color:#fff}
+.menu{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.menu button{padding:10px 12px;border-radius:10px;border:2px solid #ddd;background:#fff;font-weight:bold;cursor:pointer}
+.menu button.active{background:#ff8a24;color:#fff;border-color:#ff8a24}
+</style>
+</head>
+<body>
 
-  /* BRAND */
-  .brand{ display:flex; align-items:center; gap:12px; }
-  .brand-mark{
-    width:44px; height:44px; border-radius:13px;
-    background:linear-gradient(145deg, var(--orange2), #e65d08);
-    display:grid; place-items:center;
-    color:#17120e; font-weight:1000; font-size:19px;
-    box-shadow:0 8px 24px rgba(255,138,36,.2);
-  }
-  .brand strong{ display:block; font-size:18px; letter-spacing:1.3px; }
-  .brand span{ display:block; color:var(--muted); font-size:10px; letter-spacing:1.1px; }
+<header><h1>🥔 FRAH FOODS</h1><p>FOCUS & REACH | POTATOES - MFUMO MWEUPE</p></header>
 
-  /* LOGIN */
-  .login-wrap{ min-height:100vh; display:grid; place-items:center; padding:24px; }
-  .login-card{
-    width:min(100%, 520px);
-    background:#191b20ed;
-    border:1px solid var(--line);
-    border-radius:25px;
-    padding:34px;
-    box-shadow:var(--shadow);
-  }
-  .login-card .brand{ margin-bottom:28px; }
-  .login-card h1{ font-size:28px; margin:0 0 7px; }
-  .login-card p{ margin:0 0 24px; color:var(--muted); }
-  .login-features{
-    background:#111318; border:1px solid var(--line);
-    border-radius:12px; padding:14px; margin:16px 0;
-    font-size:13px; line-height:1.8;
-  }
-  label{ display:block; font-size:13px; color:#d7dae0; margin:14px 0 7px; }
-  input, select, textarea{
-    width:100%; background:#111318; border:1px solid var(--line);
-    border-radius:11px; padding:12px 13px; color:var(--text); outline:none;
-  }
-  input:focus, select:focus, textarea:focus{
-    border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,138,36,.12);
-  }
-  .btn{ border:0; border-radius:11px; padding:11px 16px; font-weight:750; transition:.15s; }
-  .btn-primary{ background:linear-gradient(135deg, var(--orange2), var(--orange)); color:#21150b; }
-  .btn-primary:hover{ filter:brightness(1.08); transform:translateY(-1px); }
-  .btn-secondary{ background:#292d35; color:var(--text); border:1px solid var(--line); }
-  .btn-danger{ background:#4a2226; color:#ffb5b5; border:1px solid #71363d; }
-  .btn-block{ width:100%; margin-top:20px; }
-  .login-note{ font-size:12px; color:var(--muted); margin-top:17px; }
+<!-- LOGIN - SASA INAONEKANA KABISA KWA RANGI NYEUPE -->
+<div id="loginScreen" class="login-wrap">
+<div class="login-card">
+<div style="text-align:center;font-size:50px">🥔</div>
+<h1 style="text-align:center">Karibu Frah Foods</h1>
+<p style="text-align:center">Chagua idara yako ili uingie kwenye Dashboard yako</p>
+<div class="box">
+<b>✦ Mfumo huu una:</b><br>
+✅ Dashboard ya kila idara<br>
+✅ Log ya kuingia / kutoka<br>
+✅ Takwimu & Utendaji<br>
+✅ Admin anaona zote 10
+</div>
+<label>1. Jina lako *</label>
+<input id="loginName" placeholder="Andika jina lako - Mfano: Juma">
+<label>2. Chagua Idara *</label>
+<select id="loginDept">
+<option value="Admin">👑 Admin / Meneja - Anaona Kila Kitu</option>
+<option value="Upokeaji">1. Upokeaji - Kupokea viazi</option>
+<option value="Ukaguzi">2. Ukaguzi - Kuchagua bora</option>
+<option value="Uoshaji">3. Uoshaji - Kuosha viazi</option>
+<option value="Ukaukaji">4. Ukaukaji - Kukausha viazi</option>
+<option value="Upangaji">5. Upangaji - Kupanga size</option>
+<option value="Upimaji">6. Upimaji - Kupima uzito</option>
+<option value="Ufungashaji">7. Ufungashaji - Kufungasha</option>
+<option value="Ubora">8. Ubora - Kukagua ubora</option>
+<option value="Ghala">9. Ghala - Kuhifadhi</option>
+<option value="Usafirishaji">10. Usafirishaji - Kusafirisha</option>
+</select>
+<label>3. Shift</label>
+<select id="loginShift"><option>Asubuhi</option><option>Mchana</option><option>Jioni</option><option>Usiku</option></select>
+<button class="btn btn-orange" onclick="login()">INGIA KWENYE MFUMO →</button>
+<p style="text-align:center;font-size:12px;color:#888;margin-top:12px">Kama huoni hii, fungua kwa Incognito. Muda wako utarekodiwa.</p>
+</div>
+</div>
 
-  /* APP LAYOUT */
-  .app{ min-height:100vh; display:grid; grid-template-columns:268px minmax(0,1fr); }
-  .sidebar{
-    background:#15171b; border-right:1px solid var(--line);
-    padding:22px 16px; display:flex; flex-direction:column; gap:24px;
-  }
-  .sidebar .brand{ padding:0 8px 18px; border-bottom:1px solid var(--line); }
-  .nav-label{ font-size:10px; letter-spacing:1.5px; color:#777f8d; padding:0 11px; margin-bottom:8px; }
-  .nav{ display:grid; gap:5px; }
-  .nav button{
-    display:flex; align-items:center; gap:11px; text-align:left;
-    background:transparent; border:0; color:#b7bdc8;
-    padding:11px 12px; border-radius:10px;
-  }
-  .nav button.active, .nav button:hover{ background:#30251c; color:#ffb56f; }
-  .nav .ico{ width:21px; text-align:center; }
-  .sidebar-bottom{ margin-top:auto; border-top:1px solid var(--line); padding-top:17px; }
-  .user-chip{ display:flex; gap:10px; align-items:center; padding:10px; }
-  .avatar{
-    width:38px; height:38px; border-radius:50%;
-    display:grid; place-items:center;
-    background:#47301e; color:#ffbd7b; font-weight:800;
-  }
-  .user-chip strong{ display:block; font-size:13px; }
-  .user-chip span{ display:block; color:var(--muted); font-size:11px; }
+<!-- APP -->
+<div id="app" class="app hidden">
+<div class="topbar">
+<div><b id="welcomeTitle">Karibu</b><br><span id="whoIs" style="color:#555"></span> | Ingia: <b id="entryTime"></b> | <span id="liveClock" style="color:green;font-weight:bold"></span></div>
+<div style="display:flex;gap:6px"><button class="btn btn-dark" style="width:auto" onclick="exitSystem()">🚪 Toka</button><button class="btn btn-green" style="width:auto" onclick="showForm()">+ Sajili Mzigo</button></div>
+</div>
 
-  /* MAIN */
-  .main{ min-width:0; padding:26px 30px 42px; }
-  .topbar{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:26px; }
-  .eyebrow{ color:var(--orange
+<div class="card" style="border:3px solid #ff8a24;background:#fff7ed">
+<h2 id="deptTitle">Dashboard</h2><p id="deptDuty" style="color:#555"></p>
+<div style="font-size:36px;font-weight:bold" id="taskCount">0 Mizigo</div><p id="taskHint"></p>
+</div>
+
+<div class="menu">
+<button class="active" id="m1" onclick="setTab('kazi')">📋 Kazi Zangu</button>
+<button id="m2" onclick="setTab('takwimu')">📊 Takwimu</button>
+<button id="m3" onclick="setTab('log')">📓 Log ya Frah</button>
+<button id="m4" onclick="setTab('done')">✅ Zilizomalizika</button>
+<button id="m5" onclick="setTab('team')">👥 Timu</button>
+</div>
+
+<div id="view-kazi">
+<div class="card"><h3>🔍 Tafuta Mzigo</h3><input id="searchBox" placeholder="Andika namba au supplier..." oninput="render()"></div>
+<div id="batches"></div>
+</div>
+
+<div id="view-takwimu" class="hidden">
+<div class="stats">
+<div class="stat"><small>📥 Nilipokea</small><b id="statReceived">0</b></div>
+<div class="stat"><small>✅ Nimemaliza</small><b id="statDone" style="color:green">0</b></div>
+<div class="stat"><small>⏳ Bado</small><b id="statPending" style="color:#e67e22">0</b></div>
+<div class="stat"><small>🏆 Utendaji</small><b id="statPerf" style="color:#2980b9">0%</b></div>
+</div>
+<div class="card"><h3>⚖️ Uzito</h3><p>Kg nilizopokea: <b id="statKg">0 kg</b> | Kg zilioza: <b id="statWaste">0 kg</b></p><button class="btn btn-blue" onclick="exportCSV()">💾 Pakua Ripoti Excel (Admin)</button></div>
+<div class="card" id="adminPerf" style="display:none"><h3>🏆 Utendaji wa Idara Zote</h3><div id="allPerf"></div></div>
+</div>
+
+<div id="view-log" class="hidden"><div class="card"><h3>📓 Log ya Frah - <span id="logTitle"></span></h3><div style="overflow:auto"><table><thead><tr><th>Muda</th><th>Mtumiaji</th><th>Idara</th><th>Kitendo</th><th>Maelezo</th></tr></thead><tbody id="logsBody"></tbody></table></div></div></div>
+<div id="view-done" class="hidden"><div id="doneList"></div></div>
+<div id="view-team" class="hidden"><div class="card"><h3>👥 Nani Yuko Sasa?</h3><div id="onlineList"></div></div><div class="card"><h3>🕒 Kuingia / Kutoka</h3><div id="sessionList"></div></div></div>
+
+<div class="card" id="newForm" style="display:none"><h3>📝 Sajili Mzigo Mpya - Upokeaji / Admin tu</h3><input id="supplier" placeholder="Jina la mkulima / muuzaji"><input id="kg" type="number" placeholder="Kg"><input id="waste" type="number" placeholder="Kg zilioza (0)"><select id="source"><option>Mbeya</option><option>Iringa</option><option>Njombe</option><option>Soko</option></select><button class="btn btn-green" onclick="addBatch()">Hifadhi Mzigo</button></div>
+
+<div class="card"><h3>🏭 Idara 10</h3><p id="deptList"></p><p style="text-align:center;color:#888;font-size:12px;margin-top:14px">FRAH FOODS • FOCUS & REACH</p></div>
+</div>
+
+<script>
+const DEPTS=["Upokeaji","Ukaguzi","Uoshaji","Ukaukaji","Upangaji","Upimaji","Ufungashaji","Ubora","Ghala","Usafirishaji"];
+const DUTIES={"Upokeaji":"Kupokea viazi, kuandika supplier, kg na tarehe.","Ukaguzi":"Kuchagua viazi bora, kutoa vilivyo oza.","Uoshaji":"Kuosha viazi, kuondoa matope.","Ukaukaji":"Kukausha viazi vizuri ili visioze.","Upangaji":"Kupanga kwa size Small/Medium/Large/Jumbo.","Upimaji":"Kupima uzito halisi.","Ufungashaji":"Kufungasha 5kg,10kg,25kg,50kg.","Ubora":"Kukagua ubora wa mwisho.","Ghala":"Kuhifadhi - baridi na kavu.","Usafirishaji":"Kusafirisha kwa mteja."};
+let currentUser=null, entryDate=null;
+let batches=[], logs=[], sessions=[], online=[];
+try{ batches=JSON.parse(localStorage.getItem('frah_batches')||'[]'); logs=JSON.parse(localStorage.getItem('frah_logs')||'[]'); sessions=JSON.parse(localStorage.getItem('frah_sessions')||'[]'); online=JSON.parse(localStorage.getItem('frah_online')||'[]'); }catch(e){}
+function nowStr(){ return new Date().toLocaleString('sw-TZ',{dateStyle:'short',timeStyle:'medium'}); }
+function saveAll(){ localStorage.setItem('frah_batches',JSON.stringify(batches)); localStorage.setItem('frah_logs',JSON.stringify(logs)); localStorage.setItem('frah_sessions',JSON.stringify(sessions)); localStorage.setItem('frah_online',JSON.stringify(online)); }
+function addLog(dept,action,detail,user){ logs.unshift({dept,action,detail,user:user||(currentUser?currentUser.name:"Mfumo"),time:nowStr()}); logs=logs.slice(0,400); saveAll(); }
+function login(){
+  const name=document.getElementById('loginName').value.trim();
+  if(!name){ alert('Tafadhali andika jina lako kwanza!'); return; }
+  const dept=document.getElementById('loginDept').value;
+  const shift=document.getElementById('loginShift').value;
+  currentUser={name,dept,shift}; entryDate=new Date();
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('welcomeTitle').textContent='Karibu '+name+'!';
+  document.getElementById('whoIs').textContent=dept+' | Shift: '+shift;
+  document.getElementById('entryTime').textContent=entryDate.toLocaleTimeString();
+  online=online.filter(o=>!(o.name===name&&o.dept===dept)); online.push({name,dept,shift,inTime:nowStr()}); saveAll();
+  addLog(dept,'🟢 AMEINGIA','Ameingia - Shift '+shift, name);
+  alert('Karibu '+name+'! Umeingia kama '+dept);
+  render();
+}
+function exitSystem(){
+  if(!currentUser) return;
+  const out=new Date(); const mins=Math.round((out-entryDate)/60000);
+  addLog(currentUser.dept,'🔴 AMETOKA','Alikaa dakika '+mins+' (Ingia '+entryDate.toLocaleTimeString()+' - Toka '+out.toLocaleTimeString()+')', currentUser.name);
+  sessions.unshift({name:currentUser.name,dept:currentUser.dept,inTime:entryDate.toLocaleString('sw-TZ'),outTime:out.toLocaleString('sw-TZ'),mins});
+  online=online.filter(o=>!(o.name===currentUser.name&&o.dept===currentUser.dept)); saveAll();
+  alert('Umetoka. Ulikuwa dakika '+mins);
+  location.reload();
+}
+function setTab(t){
+  ['kazi','takwimu','log','done','team'].forEach((v,i)=>{
+    document.getElementById('view-'+v).classList.toggle('hidden', v!==t);
+    document.getElementById('m'+(i+1)).classList.toggle('active', v===t);
+  }); render();
+}
+function stageName(b){ return b.stage>=DEPTS.length?'Imekamilika':DEPTS[b.stage]; }
+function render(){
+  if(!currentUser) return;
+  const isAdmin = currentUser.dept==='Admin';
+  const myStep = isAdmin?-1:DEPTS.indexOf(currentUser.dept);
+  const myBatches = isAdmin ? batches.filter(b=>b.stage<10) : batches.filter(b=>b.step===undefined?b.stage===myStep:b.stage===myStep);
+  // Fix: batches use stage
+  const list = isAdmin ? batches.filter(b=>b.stage<10) : batches.filter(b=>b.stage===myStep);
+  document.getElementById('deptTitle').textContent = isAdmin ? '👑 Dashboard ya Meneja - Idara Zote 10' : '📊 Dashboard - '+currentUser.dept;
+  document.getElementById('deptDuty').textContent = isAdmin ? 'Unaona kila kitu. Unaweza kusajili, kukamilisha, na kupakua ripoti.' : DUTIES[currentUser.dept];
+  document.getElementById('taskCount').textContent = list.length+' Mizigo ya Kufanya';
+  document.getElementById('taskHint').textContent = list.length===0 ? '🎉 Hongera! Huna kazi sasa.' : 'Hizi ndizo kazi zako sasa. Maliza moja baada ya nyingine.';
+  const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
+  const filtered = list.filter(b=>(b.code+''+b.supplier).toLowerCase().includes(q));
+  const box=document.getElementById('batches');
+  if(filtered.length===0){ box.innerHTML='<div class="card" style="text-align:center;padding:25px"><h3>🎉 Huna kazi sasa!</h3><p>Subiri mzigo ufike kwenye idara yako.</p></div>'; }
+  else{ box.innerHTML=filtered.map(b=>{ const idx=batches.indexOf(b); return '<div class="card" style="border-left:5px solid #27ae60"><b>🥔 Mzigo '+b.code+' - '+b.supplier+'</b> <span class="badge orange">'+stageName(b)+'</span><p>Kg: '+b.kg+'kg | Zilioza: '+(b.waste||0)+'kg | '+b.source+' | '+b.date+'</p><button class="btn btn-green" onclick="nextStep('+idx+')">✅ MALIZA KAZI YANGU - '+stageName(b)+' → Sogea</button> '+(isAdmin?'<button class="btn btn-dark" style="background:#c0392b" onclick="delBatch('+idx+')">Futa</button>':'')+'</div>'; }).join(''); }
+  // Takwimu
+  const myLogs = logs.filter(l=>l.dept===currentUser.dept && l.action.includes('Amemaliza'));
+  const received = isAdmin? batches.length : batches.filter(b=>b.stage>=myStep).length;
+  document.getElementById('statReceived').textContent=received;
+  document.getElementById('statDone').textContent=myLogs.length;
+  document.getElementById('statPending').textContent=list.length;
+  const perf = received===0?0:Math.min(100,Math.round(myLogs.length/Math.max(received,1)*100));
+  document.getElementById('statPerf').textContent=perf+'%';
+  document.getElementById('statKg').textContent=(isAdmin?batches.reduce((s,b)=>s+Number(b.kg||0),0):batches.filter(b=>b.stage>=myStep).reduce((s,b)=>s+Number(b.kg||0),0))+' kg';
+  document.getElementById('statWaste').textContent=batches.reduce((s,b)=>s+Number(b.waste||0),0)+' kg';
+  if(isAdmin){ document.getElementById('adminPerf').style.display='block'; document.getElementById('allPerf').innerHTML=DEPTS.map(d=>{ const dn=logs.filter(l=>l.dept===d&&l.action.includes('Amemaliza')).length; const pn=batches.filter(b=>DEPTS[b.stage]===d).length; return '<p><b>'+d+'</b>: ✅ '+dn+' | ⏳ '+pn+'</p>'; }).join(''); }
+  // Log
+  const myLogsAll = isAdmin? logs : logs.filter(l=>l.dept===currentUser.dept);
+  document.getElementById('logTitle').textContent=currentUser.dept;
+  document.getElementById('logsBody').innerHTML=myLogsAll.length?myLogsAll.slice(0,100).map(l=>'<tr><td>'+l.time+'</td><td>'+l.user+'</td><td>'+l.dept+'</td><td>'+l.action+'</td><td>'+l.detail+'</td></tr>').join(''):'<tr><td colspan=5>Hakuna log</td></tr>';
+  // Done
+  const doneList = isAdmin? batches.filter(b=>b.stage>=10) : batches.filter(b=>b.stage>myStep);
+  document
