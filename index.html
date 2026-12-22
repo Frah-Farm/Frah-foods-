@@ -1,168 +1,154 @@
-1<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FrAh FOODS - Viazi Visafi & Bidhaa Zote</title>
+<title>Frah Foods - Potatoes System + Login</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#08080a;color:#fff}
-header{background:#08080a;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff9119;position:sticky;top:0;z-index:10}
-header img.logo-img{height:58px;width:auto;border-radius:10px;background:#000}
-nav a{color:#fff;text-decoration:none;margin-left:14px;font-weight:700;font-size:14px}
-nav a.active{color:#ff9119}
-.hero{padding:20px;text-align:center}
-.hero img.hero-logo{width:420px;max-width:92%;border-radius:20px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.6);display:block;margin:5px auto 0 auto}
-.hero h1{font-size:38px;line-height:1.1;margin-top:16px}.hero h1 span{color:#ff9119}
-.hero p{color:#c8c8cd;margin:12px 0 20px}
-.btn{border:none;padding:14px 22px;border-radius:28px;font-weight:800;cursor:pointer;font-size:16px}
-.btn-orange{background:#ff9119;color:#fff}.btn-white{background:transparent;color:#fff;border:2px solid #fff}
-.btn-green{background:#25d366;color:#fff;width:100%}
-.btn-gold{background:#ffc83c;color:#000;width:100%}
-.section{padding:10px 20px 20px}
-.card{background:#141418;border:2px solid #3a3a44;border-radius:20px;padding:16px;margin-bottom:16px;display:flex;gap:14px;align-items:center}
-.circle{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:2px solid #fff}
-.info{flex:1}.info h3{font-size:19px}.price{color:#ffc83c;font-weight:800;margin:4px 0}.likes{color:#ff7878;font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.small{padding:9px 14px;border-radius:20px;border:none;font-weight:700;cursor:pointer}
-.like{background:#282832;color:#fff}.like.liked{background:#ff3b3b}
-.order{background:#ff9119;color:#fff}
-.form-card{background:#fff;color:#111;border-radius:20px;padding:18px;margin:10px 20px}
-.form-card h2{color:#111}.form-card p{color:#666;font-size:14px;margin:6px 0 14px}
-label{font-size:12px;font-weight:800;display:block;margin-top:12px}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;background:#f5f5f8;margin-top:5px;font-size:15px}
-.kg-row{display:flex;gap:10px;margin-top:6px}
-.kg-row button{flex:1;padding:12px;border-radius:12px;border:1px solid #ddd;background:#f5f5f8;font-weight:800;cursor:pointer}
-.kg-row button.sel{background:#ff9119;color:#fff}
-.admin{background:#121218;padding:20px;border-top:3px solid #ffc83c}
-.admin h2{color:#ffc83c}
-.orders{background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:12px;font-size:14px}
-footer{background:#000;padding:25px 20px;text-align:center}
-footer img{width:140px;border-radius:14px;background:#000}
-footer a{color:#25d366;text-decoration:none;font-weight:800}
-.hidden{display:none}
+body{background:#fdf6ec;color:#222}
+header{background:#1a1a1a;color:#fff;padding:15px;text-align:center}
+header img{width:90px;border-radius:12px}
+header h1{font-size:26px} header h1 span{color:#f5a623}
+.hero{background:#f5a623;padding:22px;text-align:center}
+.btn{background:#1a1a1a;color:#fff;padding:11px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:3px}
+.btn-green{background:#27ae60}.btn-red{background:#c0392b}
+.container{max-width:1000px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.green{background:#d4f8d4}.orange{background:#ffe3b3}.grey{background:#eee}.blue{background:#dbeafe}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#2ecc71;transition:.4s}
+.dept{border-left:5px solid #f5a623}
+.lock{font-size:22px}
+footer{text-align:center;padding:20px;color:#777}
+#loginBox{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:15px}
+#loginBox>div{background:#fff;width:100%;max-width:380px;padding:22px;border-radius:14px;text-align:center}
 </style>
 </head>
 <body>
 
 <header>
-  <img class="logo-img" src="logo.jpg" alt="FrAh FOODS Logo">
-  <nav><a href="#" class="active">BIDHAA</a><a href="#oda">ODA</a><a href="#" onclick="showAdmin()">ADMIN</a></nav>
+<img src="logo.jpg" alt="Frah Foods">
+<h1>Fr<span>Ah</span> FOODS</h1>
+<p>FOCUS & REACH | POTATOES SYSTEM</p>
 </header>
 
+<!-- LOGIN POPUP -->
+<div id="loginBox">
+<div>
+<img src="logo.jpg" style="width:80px;border-radius:10px">
+<h2 style="margin:10px 0">Ingia - Frah Foods</h2>
+<p style="color:#666;font-size:14px">Chagua idara yako, ingiza password</p>
+<select id="loginDept">
+<option value="admin">Meneja / Admin</option>
+<option value="receiving">1. Receiving</option>
+<option value="inspection">2. Inspection</option>
+<option value="washing">3. Washing</option>
+<option value="drying">4. Drying</option>
+<option value="grading">5. Grading</option>
+<option value="weighing">6. Weighing</option>
+<option value="packaging">7. Packaging</option>
+<option value="quality">8. Quality Control</option>
+<option value="storage">9. Storage</option>
+<option value="dispatch">10. Dispatch</option>
+</select>
+<input id="loginPass" type="password" placeholder="Password">
+<button class="btn" style="width:100%" onclick="doLogin()">INGIA →</button>
+<p id="loginError" style="color:red;margin-top:8px;font-size:13px"></p>
+<p style="margin-top:12px;font-size:12px;color:#888">Jaribu: admin / admin123<br>Mfanyakazi: washing / washing123</p>
+</div>
+</div>
+
 <div class="hero">
-  <img class="hero-logo" src="logo.jpg" alt="FrAh - FOCUS & REACH">
-  <h1>VIAZI VISAFI<br><span>SHAMBANI</span></h1>
-  <p>Kutoka shambani hadi mlangoni kwako. Safisha, zimechaguliwa, freshi kila siku.</p>
-  <button class="btn btn-orange" onclick="document.getElementById('oda').scrollIntoView({behavior:'smooth'})">AGIZA SASA →</button>
-  <button class="btn btn-white" onclick="document.getElementById('bidhaa').scrollIntoView({behavior:'smooth'})">ONA BEI</button>
-  <p style="margin-top:14px">❤ Wateja <b id="totalLikes">0</b> wamependa • Oda <b id="totalOrders">0</b> zimetumwa</p>
+<h2>🥔 Mfumo wa Potatoes - Idara 10</h2>
+<p>Umeingia kama: <b id="whoIs">-</b> | <span id="myDeptBadge" class="badge blue"></span></p>
+<button class="btn" onclick="logout()">Toka / Badilisha Idara</button>
+<button class="btn btn-green" onclick="showForm()">+ Ingiza Mzigo Mpya</button>
 </div>
 
-<div class="section" id="bidhaa">
-  <h2>BIDHAA ZETU • Chagua, Penda, Agiza</h2>
-  <div id="productList"></div>
-  <button class="btn btn-gold" onclick="showAdmin()">+ ONGEZA BIDHAA MPYA (Admin tu)</button>
+<div class="container">
+<div class="card"><h3>📊 Muhtasari</h3><p>Mizigo Hai: <b id="totalBatch">0</b> | Imekamilika: <b id="doneBatch">0</b></p><div class="progress"><div id="progressBar"></div></div><p id="progressText"></p></div>
+
+<div class="card" id="newForm" style="display:none">
+<h3>📝 Ingiza Mzigo Mpya - Ruhusiwa kwa Receiving & Admin tu</h3>
+<input id="supplier" placeholder="Jina la Supplier / Shamba">
+<input id="kg" type="number" placeholder="Kg za kwanza">
+<select id="source"><option>Shamba - Mbeya</option><option>Shamba - Iringa</option><option>Shamba - Njombe</option><option>Soko - Mengine</option></select>
+<button class="btn" onclick="addBatch()">Anza → Receiving</button>
 </div>
 
-<div class="section">
-  <h2>JINSI INAVYOFANYA KAZI</h2>
-  <p style="color:#aaa;margin-top:8px">1. Chagua Kg &nbsp; → &nbsp; 2. Weka Oda + Namba &nbsp; → &nbsp; 3. Tunakuletea Mlangoni</p>
+<div id="batches"></div>
+<div class="card"><h3>🏭 Idara 10</h3><div class="grid" id="deptList"></div></div>
+<div class="card"><h3>📞 Mawasiliano</h3><p>WhatsApp: +255 000 000 000 | info@frahfoods.co.tz | Dar es Salaam</p></div>
 </div>
-
-<div class="form-card" id="oda">
-  <h2>WEKA ODA YAKO HAPA</h2>
-  <p>Jaza fomu, tutakupigia kuthibitisha oda.</p>
-  <label>JINA LAKO KAMILI</label><input id="jina" placeholder="Mfano: Juma Mwalimu">
-  <label>NAMBA YA SIMU</label><input id="simu" placeholder="Mfano: 0617 418 532">
-  <label>MAHALI / MTAA</label><input id="mtaa" placeholder="Mfano: Sinza, Dar es Salaam">
-  <label>CHAGUA BIDHAA</label><select id="bidhaaChaguo"></select>
-  <label>CHAGUA KG / UKUBWA</label>
-  <div class="kg-row">
-    <button type="button" onclick="chaguaKg(this,'5 KG')">5 KG</button>
-    <button type="button" class="sel" onclick="chaguaKg(this,'10 KG')">10 KG</button>
-    <button type="button" onclick="chaguaKg(this,'25 KG')">25 KG</button>
-  </div>
-  <br><button class="btn btn-green" onclick="tumaOda()">TUMA ODA →</button>
-  <p id="odaMsg" style="color:green;font-weight:800;margin-top:10px"></p>
-</div>
-
-<div class="admin hidden" id="adminBox">
-  <h2>SEHEMU YA ADMIN - WEWE MWENYEWE</h2>
-  <p style="margin:8px 0">Mtaji ukiongezeka, ongeza bidhaa hapa. Inaonekana mara moja kwa wateja.</p>
-  <label style="color:#fff">JINA LA BIDHAA</label><input id="newName" placeholder="Mfano: Sukari">
-  <label style="color:#fff">BEI</label><input id="newPrice" placeholder="Mfano: TSh 8,000">
-  <label style="color:#fff">RANGI / EMOJI</label><input id="newEmoji" placeholder="Mfano: 🥔 au 🍚" value="🛒">
-  <br><br><button class="btn btn-orange" onclick="ongezaBidhaa()">+ HIFADHI BIDHAA</button>
-  <div class="orders"><b>ODA ZOTE ZA WATEJA:</b><div id="ordersList">Hakuna oda bado.</div>
-  <br><button onclick="futaOda()" style="padding:8px 12px;border-radius:10px;border:1px solid #ddd;cursor:pointer">Futa Oda Zote</button></div>
-</div>
-
-<footer>
-  <img src="logo.jpg" alt="FrAh FOODS"><br><br>
-  <b>FrAh FOODS • FOCUS & REACH</b><br>
-  Viazi Visafi • Kutoka Shambani Hadi Sokoni<br>
-  +255 617 418 532 • @frahfoods<br><br>
-  <a href="https://wa.me/255617418532?text=Nataka%20kuagiza%20FrAh">WhatsApp Oda →</a>
-</footer>
+<footer>© 2026 Frah Foods - Potatoes Only</footer>
 
 <script>
-let defaultProducts = [
-  {name:"VIAZI VISAFI", price:"10 KG - TSh 22,000", emoji:"🥔", color:"#a5692d", likes:842, orders:310},
-  {name:"MCHELE SAFI", price:"10 KG - TSh 32,000", emoji:"🍚", color:"#169146", likes:1204, orders:512},
-  {name:"UNGA WA UHAKIKA", price:"5 KG - TSh 14,000", emoji:"🌾", color:"#c8a046", likes:658, orders:220},
-  {name:"MAFUTA SAFI", price:"3 L - TSh 28,000", emoji:"💧", color:"#d29b19", likes:930, orders:401},
-  {name:"TOMATO SAUCE", price:"500g - TSh 6,500", emoji:"🍅", color:"#d72828", likes:512, orders:189}
+const USERS = {
+admin:{pass:"admin123",label:"Meneja / Admin",step:-1},
+receiving:{pass:"receiving123",label:"1. Receiving",step:0},
+inspection:{pass:"inspection123",label:"2. Inspection",step:1},
+washing:{pass:"washing123",label:"3. Washing",step:2},
+drying:{pass:"drying123",label:"4. Drying",step:3},
+grading:{pass:"grading123",label:"5. Grading",step:4},
+weighing:{pass:"weighing123",label:"6. Weighing",step:5},
+packaging:{pass:"packaging123",label:"7. Packaging",step:6},
+quality:{pass:"quality123",label:"8. Quality Control",step:7},
+storage:{pass:"storage123",label:"9. Storage",step:8},
+dispatch:{pass:"dispatch123",label:"10. Dispatch",step:9}
+};
+let currentUser = localStorage.getItem('frah_user') || null;
+let batches = JSON.parse(localStorage.getItem('frah_batches')||'[]');
+const depts=[
+["1. Receiving","Kupokea viazi","Pokea, andika supplier, kg na tarehe"],
+["2. Inspection","Kuchagua viazi bora","Toa viazi vilivyo oza / vilivyokatika"],
+["3. Washing","Kuosha viazi","Osha matope na uchafu"],
+["4. Drying","Kukausha viazi","Kausha vizuri ili visioze"],
+["5. Grading","Kupanga kwa size","Small / Medium / Large / Jumbo"],
+["6. Weighing","Kupima uzito","Pima kg halisi baada ya kukausha"],
+["7. Packaging","Kufungasha","Mifuko 5kg, 10kg, 25kg, 50kg"],
+["8. Quality Control","Kukagua ubora","Kagua mwisho kabla ya kuhifadhi"],
+["9. Storage","Kuhifadhi bidhaa","Weka store - baridi, kavu"],
+["10. Dispatch","Kusafirisha bidhaa","Tuma kwa mteja, andika gari & risiti"]
 ];
-let products = JSON.parse(localStorage.getItem('frah_products') || 'null') || defaultProducts;
-let liked = JSON.parse(localStorage.getItem('frah_liked') || '[]');
-let orders = JSON.parse(localStorage.getItem('frah_orders') || '[]');
-let selectedKg = "10 KG";
-function save(){ localStorage.setItem('frah_products', JSON.stringify(products)); localStorage.setItem('frah_liked', JSON.stringify(liked)); localStorage.setItem('frah_orders', JSON.stringify(orders)); }
+function doLogin(){
+  let u=document.getElementById('loginDept').value;
+  let p=document.getElementById('loginPass').value;
+  if(USERS[u] && USERS[u].pass===p){
+    currentUser=u; localStorage.setItem('frah_user',u);
+    document.getElementById('loginBox').style.display='none'; render();
+  } else { document.getElementById('loginError').innerText='Password sio sahihi! Jaribu tena.'; }
+}
+function logout(){ localStorage.removeItem('frah_user'); location.reload(); }
+function canAct(step){
+  if(!currentUser) return false;
+  if(currentUser==='admin') return true;
+  return USERS[currentUser].step===step;
+}
+function renderDepts(){
+  document.getElementById('deptList').innerHTML=depts.map((d,idx)=>`
+  <div class="card dept"><b>${d[0]}</b><br><small>${d[1]}</small><p>${d[2]}</p>
+  <span class="badge grey">${batches.filter(b=>b.step===idx).length} mzigo hapa</span>
+  <span class="badge ${currentUser && USERS[currentUser].step===idx?'green':''}">${currentUser && USERS[currentUser].step===idx?'⭐ Idara Yako':''}</span></div>`).join('');
+}
 function render(){
-  let html = "";
-  products.forEach((p,i)=>{
-    let isLiked = liked.includes(i) ? "liked" : "";
-    html += `<div class="card"><div class="circle" style="background:${p.color}">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="price">${p.price}</div><div class="likes">❤ ${p.likes} • Oda ${p.orders} • ⭐ 4.8</div><div class="actions"><button class="small like ${isLiked}" onclick="penda(${i})">${isLiked?'❤ Umependa':'♡ Penda'}</button><button class="small order" onclick="agiza(${i})">AGIZA</button></div></div></div>`;
-  });
-  document.getElementById('productList').innerHTML = html;
-  document.getElementById('bidhaaChaguo').innerHTML = products.map((p,i)=>`<option value="${i}">${p.name} - ${p.price}</option>`).join('');
-  document.getElementById('totalLikes').innerText = products.reduce((a,p)=>a+p.likes,0);
-  document.getElementById('totalOrders').innerText = orders.length + products.reduce((a,p)=>a+p.orders,0);
-  document.getElementById('ordersList').innerHTML = orders.length ? orders.map((o,idx)=>`<div>${idx+1}. <b>${o.bidhaa}</b> - ${o.kg} - ${o.jina} - ${o.simu} - ${o.mtaa}</div>`).join('') : "Hakuna oda bado.";
-}
-function penda(i){ if(liked.includes(i)){ liked = liked.filter(x=>x!==i); products[i].likes--; } else{ liked.push(i); products[i].likes++; } save(); render(); }
-function agiza(i){ document.getElementById('bidhaaChaguo').value = i; document.getElementById('oda').scrollIntoView({behavior:'smooth'}); }
-function chaguaKg(btn,kg){ selectedKg = kg; document.querySelectorAll('.kg-row button').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); }
-function tumaOda(){
-  let jina=document.getElementById('jina').value.trim();
-  let simu=document.getElementById('simu').value.trim();
-  let mtaa=document.getElementById('mtaa').value.trim();
-  if(!jina || !simu || !mtaa){ alert("Tafadhali jaza Jina, Namba na Mahali."); return; }
-  let idx = document.getElementById('bidhaaChaguo').value;
-  let bidhaa = products[idx].name;
-  products[idx].orders++; orders.push({jina,simu,mtaa,bidhaa,kg:selectedKg});
-  save(); render();
-  document.getElementById('odaMsg').innerText = "✅ Asante "+jina+"! Oda yako ya "+bidhaa+" ("+selectedKg+") imepokelewa. Tutakupigia "+simu+" kuthibitisha.";
-  let msg = encodeURIComponent("Habari FrAh! Nataka kuagiza: "+bidhaa+" - "+selectedKg+" | Jina: "+jina+" | Simu: "+simu+" | Mahali: "+mtaa);
-  window.open("https://wa.me/255617418532?text="+msg, "_blank");
-}
-function showAdmin(){
-  let pass = prompt("Weka Neno la Siri la Admin (jaribu: frah123)");
-  if(pass==="frah123"){ document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('adminBox').scrollIntoView({behavior:'smooth'}); }
-  else if(pass!==null){ alert("Neno la siri si sahihi."); }
-}
-function ongezaBidhaa(){
-  let n=document.getElementById('newName').value.trim();
-  let p=document.getElementById('newPrice').value.trim();
-  let e=document.getElementById('newEmoji').value.trim() || "🛒";
-  if(!n || !p){ alert("Jaza Jina na Bei ya bidhaa."); return; }
-  products.push({name:n.toUpperCase(), price:p, emoji:e, color:"#ff9119", likes:0, orders:0});
-  save(); render(); alert("✅ Bidhaa mpya '"+n+"' imeongezwa! Sasa wateja wanaiona.");
-  document.getElementById('newName').value=""; document.getElementById('newPrice').value="";
-}
-function futaOda(){ if(confirm("Futa oda zote?")){ orders=[]; save(); render(); } }
-render();
-</script>
-</body>
-</html>
+  if(!currentUser){ document.getElementById('loginBox').style.display='flex'; return; }
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('whoIs').innerText=USERS[currentUser].label;
+  document.getElementById('myDeptBadge').innerText = currentUser==='admin' ? 'Unaweza kufanya kila kitu' : 'Unaweza kushughulikia '+USERS[currentUser].label+' tu';
+  renderDepts();
+  let box=document.getElementById('batches');
+  if(batches.length==0){box.innerHTML='<div class="card">Hakuna mzigo bado.</div>'}
+  else{
+    box.innerHTML=batches.map((b,i)=>{
+      let isMine = canAct(b.step);
+      let isDone = b.step>=10;
+      return `<div class="card">
+      <b>🥔 Mzigo #${b.id} - ${b.supplier}</b> ${isDone?'<span class="badge green">✅ IMEKAMILIKA</span>':'<span class="badge orange">'+depts[b.step][0]+'</span>'}
+      <p>Kg: ${b.kg} kg | Toka: ${b.source} | ${b.date} | <b>Mshughulikiaji wa mwisho:</b> ${b.lastBy||'-'}</p>
+      <div class="progress"><div style="width:${(Math.min(b.step,10)/10)*100}%"></div></div>
+      <p>${isDone?'Mzigo um
