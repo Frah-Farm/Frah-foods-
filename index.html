@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frah Foods - Kila Idara Dashboard Yake</title>
+<title>Frah Foods - Mfumo Kamili</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f0f2f5}
 header{background:#1a1a1a;color:#fff;padding:15px;text-align:center}
 header img{width:85px;border-radius:12px}
 header h1 span{color:#f5a623}
-.hero{background:linear-gradient(135deg,#f5a623,#ff7a00);padding:20px;text-align:center;color:#000}
+.hero{background:#f5a623;padding:20px;text-align:center}
 .btn{background:#1a1a1a;color:#fff;padding:11px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:3px;width:100%}
 .btn-green{background:#27ae60}.btn-red{background:#c0392b}.btn-blue{background:#2980b9}.btn-orange{background:#e67e22}.btn-white{background:#fff;color:#000}
 .container{max-width:1100px;margin:auto;padding:15px}
 .card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
 .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.green{background:#d4f8d4}.orange{background:#ffe3b3}.grey{background:#eee}.redbg{background:#ffd6d6}.blue{background:#dbeafe}.purple{background:#e8d5ff}
+.green{background:#d4f8d4}.orange{background:#ffe3b3}.grey{background:#eee}
 input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 .progress{height:14px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 0}
-.progress div{height:100%;background:#27ae60;transition:.4s}
+.progress div{height:100%;background:#27ae60}
 #loginBox{position:fixed;inset:0;background:#1a1a1a;display:flex;align-items:center;justify-content:center;z-index:99;padding:15px;overflow:auto}
 #loginBox>div{background:#fff;width:100%;max-width:430px;padding:22px;border-radius:14px;text-align:center}
 .deptBtn{background:#fff;border:2px solid #f5a623;padding:11px;border-radius:10px;cursor:pointer;font-weight:bold;margin:4px 0;text-align:left;width:100%;font-size:15px}
@@ -31,20 +31,18 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{border:1px solid #ddd;padding:8px;text-align:left}
 th{background:#1a1a1a;color:#fff}
 .stat{font-size:28px;font-weight:bold}
-.deptCard{border-top:5px solid #f5a623;cursor:pointer}
-.deptCard:hover{transform:scale(1.02)}
-.taskCard{border-left:5px solid #27ae60}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .tab{padding:9px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:bold}
 .tab.active{background:#1a1a1a;color:#fff}
+.taskCard{border-left:5px solid #27ae60}
 </style>
 </head>
 <body>
-<header><img src="logo.jpg"><h1>Fr<span>Ah</span> FOODS</h1><p>FOCUS & REACH | POTATOES - MFUMO IMARA</p></header>
+<header><img src="logo.jpg"><h1>Fr<span>Ah</span> FOODS</h1><p>FOCUS & REACH | POTATOES - MFUMO KAMILI</p></header>
 
 <div id="loginBox"><div>
 <img src="logo.jpg" style="width:80px;border-radius:10px">
-<h2>Karibu Frah Foods</h2><p style="color:#666">Bonyeza idara yako - utaona Dashboard yako<br><small style="color:red">⚠️ Kuingia / Kutoka na kila kitendo kunarekodiwa</small></p>
+<h2>Karibu Frah Foods</h2><p style="color:#666">Bonyeza idara yako - kama TEST<br><small style="color:red">⚠️ Kuingia / Kutoka kunarekodiwa</small></p>
 <button class="deptBtn" onclick="enter('admin')">👑 Meneja / Admin - Dashboard Zote 10</button>
 <button class="deptBtn" onclick="enter('receiving')">1. Receiving</button>
 <button class="deptBtn" onclick="enter('inspection')">2. Inspection</button>
@@ -58,169 +56,55 @@ th{background:#1a1a1a;color:#fff}
 <button class="deptBtn" onclick="enter('dispatch')">10. Dispatch</button>
 </div></div>
 
-<!-- HERO - DASHBOARD YA IDARA -->
-<div class="hero">
-<h2 id="heroTitle">Dashboard</h2>
-<p>Umeingia: <b id="whoIs">-</b> | Ingia: <b id="entryTime">-</b> | <b id="liveClock"></b> | <span id="myStatus" class="badge green">🟢 Niko Kwenye Mfumo</span></p>
+<div class="hero"><h2 id="heroTitle">Dashboard</h2><p>Umeingia: <b id="whoIs">-</b> | Ingia: <b id="entryTime">-</b> | <b id="liveClock"></b></p>
 <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px">
 <button class="btn btn-white" style="width:auto" onclick="exitSystem()">🚪 Toka - Rekodi</button>
 <button class="btn" style="width:auto;display:none" id="newBtn" onclick="showForm()">+ Mzigo Mpya</button>
 <button class="btn btn-blue" style="width:auto;display:none" id="adminExportBtn" onclick="exportCSV()">💾 Download Ripoti Yote</button>
-</div>
-</div>
+</div></div>
 
 <div class="container">
+<div class="card" id="adminPicker" style="display:none"><h3>👑 Admin - Bonyeza Idara Uone Dashboard Yake</h3><div class="grid2" id="adminDeptGrid"></div><button class="btn" onclick="viewDept('all')">👁️ Ona Mizigo Yote</button></div>
 
-<!-- ADMIN: CHAGUA IDARA UIONE -->
-<div class="card" id="adminPicker" style="display:none">
-<h3>👑 Admin - Bonyeza Idara Ili Uone Dashboard Yake Kamili</h3>
-<div class="grid2" id="adminDeptGrid"></div>
-<p style="font-size:13px;color:#666;margin-top:8px">Ukibonyeza idara, unaona takwimu zake, kazi zake, log yake na utendaji wake - kama vile wewe ni mfanyakazi wa hapo.</p>
-<button class="btn" onclick="viewDept('all')">👁️ Ona Mizigo Yote Pamoja</button>
-</div>
-
-<!-- TABS -->
 <div class="tabs">
 <button class="tab active" id="tab1" onclick="setTab('kazi')">📋 Kazi Zangu</button>
 <button class="tab" id="tab2" onclick="setTab('takwimu')">📊 Takwimu & Utendaji</button>
-<button class="tab" id="tab3" onclick="setTab('log')">📓 Log ya Frah - Idara Yangu</button>
+<button class="tab" id="tab3" onclick="setTab('log')">📓 Log ya Frah</button>
 <button class="tab" id="tab4" onclick="setTab('zilizomalizika')">✅ Zilizomalizika</button>
 </div>
 
-<!-- TAB: KAZI -->
 <div id="view-kazi">
-<div class="card" style="border:3px solid #27ae60">
-<h2 id="taskTitle">📋 Kazi Zangu</h2><p id="taskDesc" style="color:#555"></p>
-<div style="font-size:36px;font-weight:bold;color:#27ae60" id="taskCount">0</div>
-<p id="taskHint"></p>
-</div>
-<div id="alertBox"></div>
+<div class="card" style="border:3px solid #27ae60"><h2 id="taskTitle">📋 Kazi Zangu</h2><p id="taskDesc" style="color:#555"></p><div style="font-size:36px;font-weight:bold;color:#27ae60" id="taskCount">0</div><p id="taskHint"></p></div>
 <div id="batches"></div>
 </div>
 
-<!-- TAB: TAKWIMU -->
 <div id="view-takwimu" style="display:none">
 <div class="grid">
-<div class="card" style="text-align:center"><small>📥 Nilipokea Leo</small><div class="stat" id="statReceived">0</div><small>mizigo</small></div>
-<div class="card" style="text-align:center"><small>✅ Nime maliza Leo</small><div class="stat" style="color:green" id="statDone">0</div><small>mizigo</small></div>
-<div class="card" style="text-align:center"><small>⏳ Bado Kufanya</small><div class="stat" style="color:#e67e22" id="statPending">0</div><small>mizigo</small></div>
-<div class="card" style="text-align:center"><small>🏆 Utendaji Wangu</small><div class="stat" style="color:#2980b9" id="statPerf">0%</div><small>leo</small></div>
+<div class="card" style="text-align:center"><small>📥 Nilipokea</small><div class="stat" id="statReceived">0</div></div>
+<div class="card" style="text-align:center"><small>✅ Nimemaliza</small><div class="stat" style="color:green" id="statDone">0</div></div>
+<div class="card" style="text-align:center"><small>⏳ Bado</small><div class="stat" style="color:#e67e22" id="statPending">0</div></div>
+<div class="card" style="text-align:center"><small>🏆 Utendaji</small><div class="stat" style="color:#2980b9" id="statPerf">0%</div></div>
 </div>
-<div class="card"><h3>⚖️ Uzito Niliou shughulikia</h3><p>Kg nilizopokea: <b id="statKgIn">0 kg</b> | Kg nilizomaliza: <b id="statKgOut">0 kg</b> | Kg zilioza nilizozitoa: <b id="statWaste">0 kg</b></p><div class="progress"><div id="perfBar" style="width:0%"></div></div><p id="perfText"></p></div>
-<div class="card"><h3>🟢 Nani Yuko Kwenye Mfumo Sasa?</h3><div id="onlineList"></div></div>
+<div class="card"><h3>⚖️ Uzito</h3><p>Kg nilizopokea: <b id="statKgIn">0 kg</b> | Kg zilioza: <b id="statWaste">0 kg</b></p><div class="progress"><div id="perfBar" style="width:0%"></div></div><p id="perfText"></p></div>
+<div class="card"><h3>🟢 Nani Yuko Kwenye Mfumo?</h3><div id="onlineList"></div></div>
 <div class="card" id="adminStats" style="display:none"><h3>🏆 Utendaji wa Idara Zote - Admin Tu</h3><div id="allDeptPerf"></div></div>
 </div>
 
-<!-- TAB: LOG -->
-<div id="view-log" style="display:none">
-<div class="card"><h3>📓 Log ya Frah - <span id="logTitle"></span></h3><p style="font-size:13px;color:#666">Kila kuingia, kutoka na kitendo kinarekodiwa. Hii ndiyo usalama wa kampuni.</p>
-<div style="overflow:auto;max-height:400px"><table><thead><tr><th>Muda</th><th>Kitendo</th><th>Maelezo</th></tr></thead><tbody id="logsBody"></tbody></table></div>
-<button class="btn btn-red" id="clearLogBtn" style="display:none" onclick="clearLogs()">Futa Kumbukumbu (Admin)</button></div>
-</div>
+<div id="view-log" style="display:none"><div class="card"><h3>📓 Log ya Frah - <span id="logTitle"></span></h3><div style="overflow:auto;max-height:400px"><table><thead><tr><th>Muda</th><th>Kitendo</th><th>Maelezo</th></tr></thead><tbody id="logsBody"></tbody></table></div><button class="btn btn-red" id="clearLogBtn" style="display:none" onclick="clearLogs()">Futa Kumbukumbu (Admin)</button></div></div>
 
-<!-- TAB: ZILIZOMALIZIKA -->
 <div id="view-zilizomalizika" style="display:none"><div id="doneList"></div></div>
 
 <div class="card" id="newForm" style="display:none"><h3>📝 Mzigo Mpya</h3><input id="supplier" placeholder="Supplier / Shamba"><input id="kg" type="number" placeholder="Kg"><input id="waste" type="number" placeholder="Kg zilioza (0)"><select id="source"><option>Mbeya</option><option>Iringa</option><option>Njombe</option><option>Soko</option></select><input id="grade" placeholder="Aina: Mviringo / Mrefu"><button class="btn btn-green" onclick="addBatch()">Anza → Receiving</button></div>
-
 <div class="card"><h3>🏭 Idara Yangu</h3><div id="deptInfo"></div></div>
 </div>
 
 <script>
 const USERS={admin:{label:"Meneja / Admin",step:-1},receiving:{label:"1. Receiving",step:0},inspection:{label:"2. Inspection",step:1},washing:{label:"3. Washing",step:2},drying:{label:"4. Drying",step:3},grading:{label:"5. Grading",step:4},weighing:{label:"6. Weighing",step:5},packaging:{label:"7. Packaging",step:6},quality:{label:"8. Quality Control",step:7},storage:{label:"9. Storage",step:8},dispatch:{label:"10. Dispatch",step:9}};
-const TASKS={
-receiving:{title:"📥 Kazi Yako: Pokea Viazi",desc:"Pokea mzigo mpya, andika supplier, kg, tarehe. Ukimaliza unasogea Inspection.",duty:"Kupokea, kupima awali, kuandika risiti"},
-inspection:{title:"👀 Kazi Yako: Chagua Viazi Bora",desc:"Toa viazi vilivyo oza / vilivyokatika. Vi bora viende Washing.",duty:"Kuchagua, kutoa vilivyo oza, kutoa ripoti ya ubora"},
-washing:{title:"🧼 Kazi Yako: Osha Viazi",desc:"Osha matope na uchafu. Viazi safi viende Drying.",duty:"Kuosha, kusafisha, kuhakikisha hakuna matope"},
-drying:{title:"☀️ Kazi Yako: Kausha Viazi",desc:"Kausha vizuri ili visioze. Kavu viende Grading.",duty:"Kukausha, kupima unyevu, kuhakikisha vimekauka"},
-grading:{title:"📏 Kazi Yako: Panga Kwa Size",desc:"Panga Small / Medium / Large / Jumbo.",duty:"Kupanga size, kuweka alama, kuhesabu kila size"},
-weighing:{title:"⚖️ Kazi Yako: Pima Uzito",desc:"Pima kg halisi baada ya kukausha.",duty:"Kupima, kuandika kg halisi, kuhesabu hasara"},
-packaging:{title:"📦 Kazi Yako: Fungasha",desc:"Funga 5kg, 10kg, 25kg, 50kg.",duty:"Kufungasha, kuweka lebo, kuhesabu mifuko"},
-quality:{title:"✅ Kazi Yako: Kagua Ubora",desc:"Kagua mwisho. Kama kuna tatizo usisogeze.",duty:"Kukagua ubora, kukataa vilivyo vibaya, kuthibitisha"},
-storage:{title:"🏬 Kazi Yako: Hifadhi",desc:"Weka store - baridi, kavu.",duty:"Kuhifadhi, kupanga store, kuangalia joto"},
-dispatch:{title:"🚚 Kazi Yako: Safirisha",desc:"Tuma kwa mteja.",duty:"Kusafirisha, kuandika gari, kuthibitisha mteja amepokea"}
-};
-const depts=[["1. Receiving","Kupokea"],["2. Inspection","Kuchagua bora"],["3. Washing","Kuosha"],["4. Drying","Kukausha"],["5. Grading","Kupanga size"],["6. Weighing","Kupima"],["7. Packaging","Kufungasha"],["8. Quality Control","Kukagua"],["9. Storage","Kuhifadhi"],["10. Dispatch","Kusafirisha"]];
-let currentUser=null, entryDate=null, currentTab='kazi', adminViewDept='all';
+const TASKS={receiving:{title:"📥 Kazi Yako: Pokea Viazi",desc:"Pokea mzigo mpya, andika supplier, kg.",duty:"Kupokea, kupima awali, kuandika risiti"},inspection:{title:"👀 Kazi Yako: Chagua Bora",desc:"Toa vilivyo oza.",duty:"Kuchagua, kutoa vilivyo oza"},washing:{title:"🧼 Kazi Yako: Osha Viazi",desc:"Osha matope.",duty:"Kuosha, kusafisha"},drying:{title:"☀️ Kazi Yako: Kausha Viazi",desc:"Kausha vizuri.",duty:"Kukausha"},grading:{title:"📏 Kazi Yako: Panga Size",desc:"Panga Small/Medium/Large/Jumbo.",duty:"Kupanga size"},weighing:{title:"⚖️ Kazi Yako: Pima Uzito",desc:"Pima kg halisi.",duty:"Kupima kg"},packaging:{title:"📦 Kazi Yako: Fungasha",desc:"Funga 5kg,10kg,25kg,50kg.",duty:"Kufungasha"},quality:{title:"✅ Kazi Yako: Kagua Ubora",desc:"Kagua mwisho.",duty:"Kukagua ubora"},storage:{title:"🏬 Kazi Yako: Hifadhi",desc:"Weka store.",duty:"Kuhifadhi"},dispatch:{title:"🚚 Kazi Yako: Safirisha",desc:"Tuma kwa mteja.",duty:"Kusafirisha"}};
+const depts=[["1. Receiving","Kupokea"],["2. Inspection","Kuchagua"],["3. Washing","Kuosha"],["4. Drying","Kukausha"],["5. Grading","Kupanga size"],["6. Weighing","Kupima"],["7. Packaging","Kufungasha"],["8. Quality Control","Kukagua"],["9. Storage","Kuhifadhi"],["10. Dispatch","Kusafirisha"]];
+let currentUser=null, entryDate=null, adminViewDept='all';
 let batches=[], logs=[];
 try{batches=JSON.parse(localStorage.getItem('frah_batches')||'[]'); logs=JSON.parse(localStorage.getItem('frah_logs')||'[]')}catch(e){batches=[];logs=[]}
 function nowStr(){return new Date().toLocaleString('sw-TZ',{dateStyle:'short',timeStyle:'medium'})}
 function saveLogs(){localStorage.setItem('frah_logs',JSON.stringify(logs))}
-function addLog(d,a,det){logs.unshift({dept:d,action:a,time:nowStr(),detail:det,ts:Date.now()}); if(logs.length>400) logs=logs.slice(0,400); saveLogs()}
-function enter(u){currentUser=u; entryDate=new Date(); document.getElementById('loginBox').style.display='none'; document.getElementById('entryTime').innerText=entryDate.toLocaleTimeString(); addLog(USERS[u].label,'🟢 AMEINGIA','Ameingia kwenye mfumo'); let on=JSON.parse(localStorage.getItem('frah_online')||'[]'); on=on.filter(o=>o.dept!==USERS[u].label); on.push({dept:USERS[u].label,in:nowStr()}); localStorage.setItem('frah_online',JSON.stringify(on)); if(u==='admin'){document.getElementById('adminPicker').style.display='block'; document.getElementById('adminExportBtn').style.display='inline-block'; document.getElementById('clearLogBtn').style.display='block'; document.getElementById('adminStats').style.display='block'; document.getElementById('newBtn').style.display='inline-block';} if(u==='receiving'){document.getElementById('newBtn').style.display='inline-block';} alert('Karibu '+USERS[u].label); render();}
-function exitSystem(){if(!currentUser) return; let out=new Date(); let mins=Math.round((out-entryDate)/60000); addLog(USERS[currentUser].label,'🔴 AMETOKA','Alikaa dakika '+mins+' (Ingia '+entryDate.toLocaleTimeString()+' - Toka '+out.toLocaleTimeString()+')'); let on=JSON.parse(localStorage.getItem('frah_online')||'[]'); on=on.filter(o=>o.dept!==USERS[currentUser].label); localStorage.setItem('frah_online',JSON.stringify(on)); alert('Umetoka. Ulikuwa dakika '+mins); location.reload();}
-function setTab(t){currentTab=t; ['tab1','tab2','tab3','tab4'].forEach((id,i)=>document.getElementById(id).classList.toggle('active', ['kazi','takwimu','log','zilizomalizika'][i]===t)); ['view-kazi','view-takwimu','view-log','view-zilizomalizika'].forEach(v=>document.getElementById(v).style.display='none'); document.getElementById('view-'+t).style.display='block'; render();}
-function viewDept(d){ adminViewDept=d; if(d==='all'){alert('Sasa unaona mizigo yote.');} else {alert('Sasa unaona Dashboard ya '+USERS[d].label+' - kama wewe ni mfanyakazi wa hapo.');} render(); }
-function clearLogs(){if(confirm('Futa kumbukumbu?')){logs=[];saveLogs();render()}}
-function canAct(s){if(!currentUser) return false; if(currentUser==='admin'){ if(adminViewDept==='all') return true; return USERS[adminViewDept].step===s; } return USERS[currentUser].step===s}
-function getViewDeptLabel(){ if(currentUser==='admin'){ return adminViewDept==='all' ? 'Mizigo Yote (Admin)' : USERS[adminViewDept].label; } return USERS[currentUser].label; }
-function getViewStep(){ if(currentUser==='admin'){ return adminViewDept==='all' ? -1 : USERS[adminViewDept].step; } return USERS[currentUser].step; }
-function render(){
- if(!currentUser) return;
- document.getElementById('whoIs').innerText = currentUser==='admin' ? 'Meneja / Admin - Unaangalia: '+getViewDeptLabel() : USERS[currentUser].label;
- // Admin picker grid
- if(currentUser==='admin'){
-   document.getElementById('adminDeptGrid').innerHTML = Object.keys(USERS).filter(k=>k!=='admin').map(k=>{
-     let step=USERS[k].step; let pending=batches.filter(b=>b.step===step).length; let doneToday=logs.filter(l=>l.dept===USERS[k].label && l.action.includes('Amemaliza')).length;
-     return `<div class="card deptCard" onclick="viewDept('${k}')"><b>${USERS[k].label}</b><p>${TASKS[k].duty}</p><p>⏳ Kazi zilizobaki: <b>${pending}</b> | ✅ Alizomaliza: <b>${doneToday}</b></p><span class="badge blue">Bonyeza kuona Dashboard yake →</span></div>`
-   }).join('');
- }
- // Takwimu kwa idara inayoangaliwa
- let viewStep=getViewStep(); let viewLabel=getViewDeptLabel();
- let myLogs = currentUser==='admin' && adminViewDept==='all' ? logs : logs.filter(l=>l.dept===viewLabel || (currentUser==='admin' && adminViewDept!=='all' && l.dept===viewLabel));
- // Kazi
- let myBatches = viewStep===-1 ? batches.filter(b=>b.step<10) : batches.filter(b=>b.step===viewStep);
- let doneBatches = viewStep===-1 ? batches.filter(b=>b.step>=10) : batches.filter(b=>b.step>viewStep && b.lastBy===viewLabel);
- if(currentUser==='admin' && adminViewDept==='all'){
-   document.getElementById('heroTitle').innerText='👑 Dashboard ya Meneja - Idara Zote 10';
-   document.getElementById('taskTitle').innerText='📋 Mizigo Yote Inayoendelea';
-   document.getElementById('taskDesc').innerText='Mizigo yote ambayo bado haijakamilika, kwenye idara zote.';
-   document.getElementById('deptInfo').innerHTML='<p>Wewe ni Admin. Unaona kila kitu kwenye idara zote 10. Bonyeza idara hapo juu ili uone Dashboard yake pekee.</p>';
- } else {
-   let t=TASKS[currentUser==='admin'?adminViewDept:currentUser];
-   document.getElementById('heroTitle').innerText='📊 Dashboard - '+viewLabel;
-   document.getElementById('taskTitle').innerText=t.title;
-   document.getElementById('taskDesc').innerText='Majukumu yako: '+t.duty+'. '+t.desc;
-   document.getElementById('deptInfo').innerHTML=`<b>${viewLabel}</b><p>Majukumu: ${t.duty}</p><p>${t.desc}</p>`;
- }
- document.getElementById('taskCount').innerText=myBatches.length + (myBatches.length===1?' Mzigo':' Mizigo');
- document.getElementById('taskHint').innerText = myBatches.length===0 ? '🎉 Hongera! Huna kazi sasa.' : 'Hizi ndizo kazi zako za kufanya sasa. Maliza moja baada ya nyingine.';
- // Takwimu
- let received = viewStep===-1 ? batches.length : batches.filter(b=>b.step>=viewStep).length;
- let doneCount = logs.filter(l=>l.dept===viewLabel && l.action.includes('Amemaliza')).length;
- let pending = myBatches.length;
- let perf = (received===0?0:Math.round(doneCount/Math.max(received,1)*100)); if(perf>100) perf=100;
- document.getElementById('statReceived').innerText=received;
- document.getElementById('statDone').innerText=doneCount;
- document.getElementById('statPending').innerText=pending;
- document.getElementById('statPerf').innerText=perf+'%';
- document.getElementById('perfBar').style.width=perf+'%';
- document.getElementById('perfText').innerText= perf>=80?'🏆 Vizuri sana! Utendaji wako ni mzuri.':perf>=50?'👍 Unafanya vizuri, endelea.':'⚠️ Bado kuna kazi nyingi. Maliza mizigo iliyobaki.';
- let kgIn = viewStep===-1? batches.reduce((s,b)=>s+Number(b.kg||0),0) : batches.filter(b=>b.step>=viewStep).reduce((s,b)=>s+Number(b.kg||0),0);
- let kgOut = doneCount*0; // rahisi
- document.getElementById('statKgIn').innerText=kgIn+' kg';
- document.getElementById('statKgOut').innerText=logs.filter(l=>l.dept===viewLabel).length+' vitendo';
- document.getElementById('statWaste').innerText=batches.reduce((s,b)=>s+Number(b.waste||0),0)+' kg';
- // Online + utendaji wa zote
- let on=[]; try{on=JSON.parse(localStorage.getItem('frah_online')||'[]')}catch(e){}
- document.getElementById('onlineList').innerHTML=on.length?on.map(o=>`<p>🟢 <b>${o.dept}</b> - ${o.in}</p>`).join(''):'Hakuna';
- if(currentUser==='admin'){
-   document.getElementById('allDeptPerf').innerHTML=Object.keys(USERS).filter(k=>k!=='admin').map(k=>{
-     let d=logs.filter(l=>l.dept===USERS[k].label && l.action.includes('Amemaliza')).length;
-     let p=batches.filter(b=>b.step===USERS[k].step).length;
-     return `<p><b>${USERS[k].label}</b>: ✅ Amemaliza ${d} | ⏳ Bado ${p} | ${d+p>0?Math.round(d/(d+p)*100):0}%</p>`
-   }).join('');
- }
- // Log
- document.getElementById('logTitle').innerText=viewLabel;
- document.getElementById('logsBody').innerHTML=myLogs.length?myLogs.slice(0,100).map(l=>`<tr><td>${l.time}</td><td>${l.action}</td><td>${l.detail}</td></tr>`).join(''):'<tr><td colspan=3>Hakuna log bado</td></tr>';
- // Mizigo ya kufanya
- let box=document.getElementById('batches');
- if(myBatches.length===0){box.innerHTML='<div class="card" style="text-align:center;padding:25px"><h3>🎉 Huna kazi sasa!</h3><p>Subiri mzigo ufike kwako.</p></div>'}
- else{box.innerHTML=myBatches.map(b=>{let idx=batches.indexOf(b); return `<div class="card taskCard"><b>🥔 Mzigo #${b.id} - ${b.supplier}</b> <span class="badge orange">${depts[b.step][0]}</span><p>Kg: ${b.kg}kg | Zilioza: ${b.waste||0}kg | Aina: ${b.grade||'-'} | ${b.source} | ${b.date} | Mwisho: ${b.lastBy||'-'}</p><div class="progress"><div style="width:${(Math.min(b.step,10)/10)*100}%"></div></div><button class="btn btn-green" onclick="nextStep(${idx})">✅ MALIZA KAZI YANGU - ${depts[b.step][0]} → Sogea</button> ${currentUser==='admin'?`<button class="btn btn-red" onclick="delBatch(${idx})">Futa</button>`:''}</div>`}).join('')}
- // Zilizomalizika
- let doneBox=document.getElementById('doneList');
- let doneList = viewStep===-1 ? batches.filter(b=>b.step>=10) : batches.filter(b=>b.step>viewStep);
- doneBox.innerHTML = doneList.length? doneList.map(b=>`<div class="card"><b>✅ Mzigo #${b.id} - ${b.supplier}</b><p>Kg: ${b.kg}kg | Alimaliza: ${b.lastBy} | ${b.lastTime}</p></div>`).join('') : '<div class="card">Hakuna uliomaliza bado.</div>';
-}
-function showForm(){if(currentUser!=='admin' && currentUser!=='receiving'){alert('Ni Receiving na Admin tu.');return;} document.getElementById('newForm').style.display='bloc
+function addLog(d,a,det){logs.unshift({dept:d,action:a,time:nowStr(),detail:
