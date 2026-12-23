@@ -3,34 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frah Foods - Jaribio la Login</title>
+<title>FRAH FOODS - Dashboard</title>
 <style>
-body{background:#fff;color:#111;font-family:Arial;padding:0;margin:0}
-header{background:#ff8a24;color:#fff;text-align:center;padding:16px}
-.wrap{max-width:500px;margin:20px auto;padding:16px}
-.card{border:3px solid #ff8a24;border-radius:16px;padding:20px}
-input,select{width:100%;padding:14px;border:2px solid #ddd;border-radius:10px;font-size:16px;margin-top:6px}
-.btn{width:100%;padding:15px;border:0;border-radius:10px;font-weight:bold;font-size:18px;cursor:pointer;margin-top:14px}
-.orange{background:#ff8a24;color:#fff}
-.green{background:#27ae60;color:#fff}
-.dark{background:#111;color:#fff}
-.box{border:2px solid #eee;border-radius:12px;padding:14px;margin:10px 0}
-#debug{background:#fff3cd;border:2px solid #ffcc00;padding:10px;border-radius:10px;margin-top:12px;font-size:13px}
-</style>
-</head>
-<body>
-<header><h1>🥔 FRAH FOODS</h1><p>MFUMO WA UENDESHAJI - LOGIN MPYA</p></header>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f172a;color:#e2e8f0;font-family:Arial,sans-serif}
+.hidden{display:none!important}
+a{color:inherit;text-decoration:none}
 
-<!-- Kama JavaScript ikikufa, huu ujumbe utaonekana -->
-<div id="debug">⏳ Inapakia mfumo... Kama ujumbe huu haubadiliki, fungua kwa Incognito.</div>
+/* ===== LOGIN - Nyeusi kama picha ===== */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:#0f172a}
+.login-card{width:100%;max-width:480px;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:28px}
+.login-card h1{text-align:center;color:#f59e0b}
+.login-card p{text-align:center;color:#94a3b8;font-size:13px;margin:8px 0 16px}
+label{display:block;font-size:13px;color:#cbd5e1;margin:14px 0 6px;font-weight:bold}
+input,select{width:100%;padding:13px;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#fff;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;margin-top:12px}
+.btn-orange{background:#f59e0b;color:#111}
+.btn-grey{background:#334155;color:#fff}
+#debug{background:#1e293b;border:1px solid #f59e0b;padding:10px;border-radius:10px;font-size:12px;color:#fbbf24;margin-top:12px;text-align:center}
 
-<!-- LOGIN -->
-<div id="loginScreen" class="wrap">
-<div class="card">
-<h2 style="text-align:center">Karibu Frah Foods</h2>
-<p style="text-align:center;color:#555">Chagua idara, bonyeza INGIA - inaingia lazima</p>
-<label><b>1. Jina lako (acha wazi kama unataka)</b></label>
-<input id="loginName" placeholder="Juma - au acha wazi">
-<label><b>2. Idara</b></label>
-<select id="loginDept">
-<option value="Admin">
+/* ===== DASHBOARD LAYOUT - KAMA PICHA ===== */
+.layout{display:flex;min-height:100vh}
+/* Sidebar kushoto */
+.sidebar{width:240px;background:#111827;border-right:1px solid #1f2937;padding:16px;flex-shrink:0}
+.sidebar .logo{color:#f59e0b;font-weight:bold;font-size:16px;letter-spacing:1px;padding:6px 8px}
+.sidebar .logo small{display:block;color:#94a3b8;font-size:10px;letter-spacing:2px}
+.menu{margin-top:18px}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:#cbd5e1;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+.menu button.active{background:#f59e0b;color:#111;font-weight:bold}
+.menu button:hover{background:#1f2937}
+.menu button.active:hover{background:#f59e0b}
+/* Main */
+.main{flex:1;padding:16px;overflow-x:hidden}
+/* Topbar */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.topbar h2{font-size:18px}
+.topbar h2 small{display:block;color:#94a3b8;font-size:11px;font-weight:normal;margin-top:2px}
+.search-box{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:8px 14px;color:#94a3b8;font-size:13px;min-width:200px;flex:1;max-width:320px}
+.top-right{display:flex;gap:8px;align-items:center}
+.pill{background:#1e293b;border:1px solid #334155;padding:8px 12px;border-radius:20px;font-size:12px}
+.avatar{background:#f59e0b;color:#111;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
+/* Kadi 6 za juu */
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.kadi{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px}
+.kadi small{color:#94a3b8;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.kadi b{font-size:20px;display:block;margin:6px 0 2px}
+.kadi .up{color:#22c55e;font-size:11px}
+.kadi .down{color:#f59
